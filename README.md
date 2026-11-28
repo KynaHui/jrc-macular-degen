@@ -1,0 +1,24 @@
+# AMD anti-VEGF response: model choice on public data
+
+Few-label tests of pretrained models on public OCT pairs (MARIO task 1) and OCTA (DRAC 2022), and trained networks on MARIO. Results and choices are in `report.md`; all tables in `experiment_log.md`. Background and plan: `../amd-antivegf-response-plan.md`.
+
+## Setup
+
+```bash
+conda env create -f environment.yml          # environment "amd"; exact versions in requirements.lock.txt
+git clone https://github.com/j-morano/MIRAGE.git third_party/MIRAGE
+git -C third_party/MIRAGE checkout 35ad1c52d8e30cf76dc6fba6ee2e034453b236d3
+bash scripts/get_data.sh                     # MARIO and DRAC from Zenodo into ../data/, with md5 check
+```
+
+RETFound (stage 3) needs a Hugging Face login with access to the `YukunZhou/RETFound_*` models.
+
+## Runs
+
+| Script | Content |
+|---|---|
+| `scripts/run_drac.sh`, `scripts/run_mario.sh` | Stage 1: index, fixed features, few-label tests, summary |
+| `scripts/run_queue.py`, `scripts/run_stage2_cpu.sh` | Stage 2: local change features, LoRA, lab network; self-training |
+| `scripts/summarize.py` | Rebuilds `results/summary.csv`, `figures/` and `experiment_log.md` from the result files |
+
+Not in git: `features/` (rebuilt by `extract_features.py`, 1.7 GB), `third_party/`, model weights, and the invalid MIRAGE results of stage 1 (`results/invalid_*`, kept on disk).

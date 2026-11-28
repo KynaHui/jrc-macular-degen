@@ -1,0 +1,17 @@
+19:46:03 lab_scratch__k25__s0: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+19:46:04 trainable parameters 58,780,258; batch 8; steps 420 (7 per epoch); validation every 35
+19:46:29 step 35/420 epoch 5.00 loss 0.584 val AUC 0.481 (best 0.481) 25s
+19:46:52 step 70/420 epoch 10.00 loss 0.662 val AUC 0.486 (best 0.486) 48s
+19:47:14 step 105/420 epoch 15.00 loss 0.533 val AUC 0.497 (best 0.497) 70s
+19:47:37 step 140/420 epoch 20.00 loss 0.408 val AUC 0.503 (best 0.503) 93s
+19:47:59 step 175/420 epoch 25.00 loss 0.978 val AUC 0.511 (best 0.511) 115s
+19:48:22 step 210/420 epoch 30.00 loss 0.311 val AUC 0.520 (best 0.520) 137s
+19:48:44 step 245/420 epoch 35.00 loss 0.503 val AUC 0.508 (best 0.520) 159s
+19:49:06 step 280/420 epoch 40.00 loss 0.371 val AUC 0.526 (best 0.526) 182s
+19:49:29 step 315/420 epoch 45.00 loss 0.278 val AUC 0.529 (best 0.529) 205s
+19:49:52 step 350/420 epoch 50.00 loss 0.357 val AUC 0.513 (best 0.529) 227s
+19:50:14 step 385/420 epoch 55.00 loss 0.936 val AUC 0.521 (best 0.529) 250s
+19:50:36 step 420/420 epoch 60.00 loss 0.169 val AUC 0.524 (best 0.529) 272s
+/home/hoilam/eye/amd_response/scripts/train_pair.py:221: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(ck)
+19:51:53 done: test AUC 0.538, balanced accuracy 0.517, macro-F1 0.492

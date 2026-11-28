@@ -1,0 +1,15 @@
+22:04:06 lab_imnet__k100__s1: train 200 cases [100, 100], val subset 1000, test 7839, size 512, every 1
+22:04:08 trainable parameters 58,780,258; batch 8; steps 1500 (25 per epoch); validation every 125
+22:05:02 step 125/1500 epoch 5.00 loss 0.030 val AUC 0.799 (best 0.799) 54s
+22:05:53 step 250/1500 epoch 10.00 loss 0.023 val AUC 0.833 (best 0.833) 105s
+22:06:44 step 375/1500 epoch 15.00 loss 0.017 val AUC 0.831 (best 0.833) 156s
+22:07:36 step 500/1500 epoch 20.00 loss 0.310 val AUC 0.844 (best 0.844) 209s
+22:08:27 step 625/1500 epoch 25.00 loss 0.029 val AUC 0.850 (best 0.850) 260s
+22:09:19 step 750/1500 epoch 30.00 loss 0.127 val AUC 0.852 (best 0.852) 311s
+22:10:11 step 875/1500 epoch 35.00 loss 0.000 val AUC 0.857 (best 0.857) 363s
+22:11:02 step 1000/1500 epoch 40.00 loss 0.003 val AUC 0.844 (best 0.857) 415s
+22:11:53 step 1125/1500 epoch 45.00 loss 0.001 val AUC 0.851 (best 0.857) 465s
+22:12:44 step 1250/1500 epoch 50.00 loss 0.000 val AUC 0.849 (best 0.857) 516s
+22:13:36 step 1375/1500 epoch 55.00 loss 0.000 val AUC 0.840 (best 0.857) 569s
+22:14:27 step 1500/1500 epoch 60.00 loss 0.000 val AUC 0.842 (best 0.857) 620s
+22:16:51 done: test AUC 0.838, balanced accuracy 0.757, macro-F1 0.585

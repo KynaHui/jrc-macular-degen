@@ -1,0 +1,15 @@
+{
+ "tag": "lab_imnet__kall__s0",
+ "arch": "lab_imnet",
+ "k": "all",
+ "seed": 0,
+ "size": 512,
+ "every": 1,
+ "n_train": 13201,
+ "best_step": 23114,
+ "val_auc": 0.9465221845810993,
+ "test_auc": 0.936034696271687,
+ "test_bacc": 0.8575077381494506,
+ "test_f1": 0.838263323442807,
+ "minutes": 480.9
+}

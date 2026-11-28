@@ -1,0 +1,15 @@
+19:17:28 lora_mirage__k100__s3: train 200 cases [100, 100], val subset 1000, test 7839, size 512, every 1
+19:17:31 trainable parameters 1,204,226; batch 16; steps 300 (13 per epoch); validation every 25
+19:17:50 step 25/300 epoch 1.92 loss 0.390 val AUC 0.838 (best 0.838) 19s
+19:18:08 step 50/300 epoch 3.85 loss 0.174 val AUC 0.875 (best 0.875) 37s
+19:18:26 step 75/300 epoch 5.77 loss 0.211 val AUC 0.866 (best 0.875) 54s
+19:18:43 step 100/300 epoch 7.69 loss 0.169 val AUC 0.872 (best 0.875) 72s
+19:19:01 step 125/300 epoch 9.62 loss 0.027 val AUC 0.858 (best 0.875) 90s
+19:19:19 step 150/300 epoch 11.54 loss 0.007 val AUC 0.852 (best 0.875) 108s
+19:19:37 step 175/300 epoch 13.46 loss 0.003 val AUC 0.848 (best 0.875) 125s
+19:19:55 step 200/300 epoch 15.38 loss 0.002 val AUC 0.848 (best 0.875) 143s
+19:20:13 step 225/300 epoch 17.31 loss 0.001 val AUC 0.846 (best 0.875) 161s
+19:20:31 step 250/300 epoch 19.23 loss 0.001 val AUC 0.844 (best 0.875) 179s
+19:20:48 step 275/300 epoch 21.15 loss 0.000 val AUC 0.843 (best 0.875) 197s
+19:21:06 step 300/300 epoch 23.08 loss 0.000 val AUC 0.842 (best 0.875) 215s
+19:22:15 done: test AUC 0.905, balanced accuracy 0.812, macro-F1 0.778

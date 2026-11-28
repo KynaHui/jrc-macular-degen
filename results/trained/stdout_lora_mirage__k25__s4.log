@@ -1,0 +1,21 @@
+18:57:02 lora_mirage__k25__s4: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 945.46it/s]
+18:57:18 trainable parameters 1,204,226; batch 16; steps 300 (4 per epoch); validation every 25
+18:57:51 step 25/300 epoch 6.25 loss 0.411 val AUC 0.829 (best 0.829) 33s
+18:58:21 step 50/300 epoch 12.50 loss 0.065 val AUC 0.842 (best 0.842) 63s
+18:58:51 step 75/300 epoch 18.75 loss 0.007 val AUC 0.833 (best 0.842) 93s
+18:59:16 step 100/300 epoch 25.00 loss 0.003 val AUC 0.829 (best 0.842) 117s
+18:59:35 step 125/300 epoch 31.25 loss 0.001 val AUC 0.827 (best 0.842) 137s
+18:59:54 step 150/300 epoch 37.50 loss 0.001 val AUC 0.825 (best 0.842) 156s
+19:00:13 step 175/300 epoch 43.75 loss 0.000 val AUC 0.825 (best 0.842) 175s
+19:00:33 step 200/300 epoch 50.00 loss 0.001 val AUC 0.825 (best 0.842) 194s
+19:00:52 step 225/300 epoch 56.25 loss 0.000 val AUC 0.825 (best 0.842) 213s
+19:01:11 step 250/300 epoch 62.50 loss 0.000 val AUC 0.824 (best 0.842) 232s
+19:01:30 step 275/300 epoch 68.75 loss 0.000 val AUC 0.824 (best 0.842) 251s
+19:01:49 step 300/300 epoch 75.00 loss 0.000 val AUC 0.824 (best 0.842) 270s
+/home/hoilam/eye/amd_response/scripts/train_pair.py:221: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(ck)
+19:02:57 done: test AUC 0.882, balanced accuracy 0.778, macro-F1 0.749

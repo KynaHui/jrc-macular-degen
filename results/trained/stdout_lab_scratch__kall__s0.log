@@ -1,0 +1,66 @@
+23:01:06 lab_scratch__kall__s0: train 13201 cases [11044, 2157], val subset 1000, test 7839, size 512, every 1
+23:01:07 trainable parameters 58,780,258; batch 8; steps 99060 (1651 per epoch); validation every 1651
+23:09:28 step 1651/99060 epoch 1.00 loss 0.549 val AUC 0.702 (best 0.702) 501s
+23:09:28 time rule: estimated 8.4 h for 99060 steps (limit 12.0 h)
+23:18:37 step 3302/99060 epoch 2.00 loss 0.259 val AUC 0.719 (best 0.719) 1050s
+23:27:08 step 4953/99060 epoch 3.00 loss 0.519 val AUC 0.779 (best 0.779) 1561s
+23:36:03 step 6604/99060 epoch 4.00 loss 0.197 val AUC 0.798 (best 0.798) 2096s
+23:44:37 step 8255/99060 epoch 5.00 loss 0.688 val AUC 0.757 (best 0.798) 2610s
+23:53:18 step 9906/99060 epoch 6.00 loss 0.473 val AUC 0.826 (best 0.826) 3131s
+00:02:00 step 11557/99060 epoch 7.00 loss 0.338 val AUC 0.830 (best 0.830) 3653s
+00:10:43 step 13208/99060 epoch 8.00 loss 0.607 val AUC 0.842 (best 0.842) 4176s
+00:21:25 step 14859/99060 epoch 9.00 loss 0.114 val AUC 0.855 (best 0.855) 4818s
+00:33:29 step 16510/99060 epoch 10.00 loss 0.209 val AUC 0.883 (best 0.883) 5542s
+00:44:19 step 18161/99060 epoch 11.00 loss 0.413 val AUC 0.863 (best 0.883) 6192s
+01:15:42 step 19812/99060 epoch 12.00 loss 0.169 val AUC 0.879 (best 0.883) 8075s
+01:30:26 step 21463/99060 epoch 13.00 loss 0.373 val AUC 0.866 (best 0.883) 8959s
+01:38:14 step 23114/99060 epoch 14.00 loss 0.243 val AUC 0.883 (best 0.883) 9427s
+01:46:03 step 24765/99060 epoch 15.00 loss 0.244 val AUC 0.885 (best 0.885) 9896s
+01:53:51 step 26416/99060 epoch 16.00 loss 0.123 val AUC 0.868 (best 0.885) 10364s
+02:01:40 step 28067/99060 epoch 17.00 loss 0.069 val AUC 0.873 (best 0.885) 10833s
+02:09:30 step 29718/99060 epoch 18.00 loss 0.045 val AUC 0.898 (best 0.898) 11303s
+02:17:20 step 31369/99060 epoch 19.00 loss 0.103 val AUC 0.895 (best 0.898) 11773s
+02:25:22 step 33020/99060 epoch 20.00 loss 0.331 val AUC 0.887 (best 0.898) 12255s
+02:35:56 step 34671/99060 epoch 21.00 loss 0.368 val AUC 0.893 (best 0.898) 12889s
+02:43:45 step 36322/99060 epoch 22.00 loss 0.404 val AUC 0.900 (best 0.900) 13358s
+02:51:33 step 37973/99060 epoch 23.00 loss 0.104 val AUC 0.896 (best 0.900) 13826s
+02:59:21 step 39624/99060 epoch 24.00 loss 0.054 val AUC 0.881 (best 0.900) 14294s
+03:07:09 step 41275/99060 epoch 25.00 loss 0.315 val AUC 0.884 (best 0.900) 14762s
+03:14:57 step 42926/99060 epoch 26.00 loss 0.072 val AUC 0.888 (best 0.900) 15230s
+03:22:46 step 44577/99060 epoch 27.00 loss 0.017 val AUC 0.898 (best 0.900) 15699s
+03:30:34 step 46228/99060 epoch 28.00 loss 0.067 val AUC 0.906 (best 0.906) 16167s
+03:38:23 step 47879/99060 epoch 29.00 loss 0.004 val AUC 0.905 (best 0.906) 16636s
+03:46:12 step 49530/99060 epoch 30.00 loss 0.256 val AUC 0.899 (best 0.906) 17105s
+03:54:02 step 51181/99060 epoch 31.00 loss 0.700 val AUC 0.902 (best 0.906) 17575s
+04:01:52 step 52832/99060 epoch 32.00 loss 0.087 val AUC 0.918 (best 0.918) 18045s
+04:09:41 step 54483/99060 epoch 33.00 loss 0.060 val AUC 0.902 (best 0.918) 18514s
+04:17:31 step 56134/99060 epoch 34.00 loss 0.016 val AUC 0.905 (best 0.918) 18984s
+04:25:21 step 57785/99060 epoch 35.00 loss 0.078 val AUC 0.904 (best 0.918) 19454s
+04:33:12 step 59436/99060 epoch 36.00 loss 0.016 val AUC 0.906 (best 0.918) 19925s
+04:41:02 step 61087/99060 epoch 37.00 loss 0.026 val AUC 0.905 (best 0.918) 20395s
+04:48:53 step 62738/99060 epoch 38.00 loss 0.017 val AUC 0.890 (best 0.918) 20866s
+04:56:44 step 64389/99060 epoch 39.00 loss 0.046 val AUC 0.912 (best 0.918) 21337s
+05:04:36 step 66040/99060 epoch 40.00 loss 0.007 val AUC 0.898 (best 0.918) 21809s
+05:12:28 step 67691/99060 epoch 41.00 loss 0.011 val AUC 0.903 (best 0.918) 22281s
+05:20:20 step 69342/99060 epoch 42.00 loss 0.050 val AUC 0.912 (best 0.918) 22753s
+05:28:12 step 70993/99060 epoch 43.00 loss 0.023 val AUC 0.913 (best 0.918) 23225s
+05:36:03 step 72644/99060 epoch 44.00 loss 0.103 val AUC 0.913 (best 0.918) 23696s
+05:43:55 step 74295/99060 epoch 45.00 loss 0.004 val AUC 0.918 (best 0.918) 24168s
+05:51:47 step 75946/99060 epoch 46.00 loss 0.033 val AUC 0.910 (best 0.918) 24640s
+05:59:39 step 77597/99060 epoch 47.00 loss 1.071 val AUC 0.908 (best 0.918) 25112s
+06:07:32 step 79248/99060 epoch 48.00 loss 0.004 val AUC 0.903 (best 0.918) 25585s
+06:15:24 step 80899/99060 epoch 49.00 loss 0.104 val AUC 0.908 (best 0.918) 26057s
+06:23:16 step 82550/99060 epoch 50.00 loss 0.172 val AUC 0.907 (best 0.918) 26529s
+06:31:09 step 84201/99060 epoch 51.00 loss 0.002 val AUC 0.912 (best 0.918) 27002s
+06:39:01 step 85852/99060 epoch 52.00 loss 0.018 val AUC 0.901 (best 0.918) 27474s
+06:46:54 step 87503/99060 epoch 53.00 loss 0.006 val AUC 0.908 (best 0.918) 27947s
+06:54:47 step 89154/99060 epoch 54.00 loss 0.004 val AUC 0.904 (best 0.918) 28420s
+07:02:40 step 90805/99060 epoch 55.00 loss 0.002 val AUC 0.906 (best 0.918) 28893s
+07:10:32 step 92456/99060 epoch 56.00 loss 0.014 val AUC 0.901 (best 0.918) 29365s
+07:18:33 step 94107/99060 epoch 57.00 loss 0.027 val AUC 0.912 (best 0.918) 29846s
+07:26:25 step 95758/99060 epoch 58.00 loss 0.108 val AUC 0.909 (best 0.918) 30318s
+07:34:16 step 97409/99060 epoch 59.00 loss 0.010 val AUC 0.909 (best 0.918) 30789s
+07:42:07 step 99060/99060 epoch 60.00 loss 0.035 val AUC 0.903 (best 0.918) 31260s
+/home/hoilam/eye/amd_response/scripts/train_pair.py:221: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(ck)
+07:43:21 done: test AUC 0.936, balanced accuracy 0.855, macro-F1 0.820

@@ -1,0 +1,15 @@
+{
+ "tag": "lora_mirage__k12__s2",
+ "arch": "lora_mirage",
+ "k": "12",
+ "seed": 2,
+ "size": 512,
+ "every": 1,
+ "n_train": 24,
+ "best_step": 25,
+ "val_auc": 0.8366537290886111,
+ "test_auc": 0.8673581950978807,
+ "test_bacc": 0.7722286414161255,
+ "test_f1": 0.6523496567964376,
+ "minutes": 19.2
+}

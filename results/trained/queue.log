@@ -1,0 +1,86 @@
+2026-11-27 16:35:33 start /home/hoilam/eye/amd_response/scripts/extract_localdiff.py --model mirage_l
+2026-11-27 16:46:05 end ok (stdout_localdiff_mirage_l.log)
+2026-11-27 16:46:05 start /home/hoilam/eye/amd_response/scripts/extract_localdiff.py --model dinov3_l_lvd
+2026-11-27 17:03:58 end ok (stdout_localdiff_dinov3_l_lvd.log)
+2026-11-27 17:03:58 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 0
+2026-11-27 17:04:05 end error (stdout_lora_mirage__k12__s0.log)
+2026-11-27 17:04:05 lora_mirage k=12 seed=0: error, left for the person running the queue
+2026-11-27 17:04:05 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 1
+2026-11-27 17:04:24 restart after fix of the validation sampling (pandas dropped the label column)
+2026-11-27 17:04:25 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 0
+2026-11-27 17:16:31 end ok (stdout_lora_mirage__k12__s0.log)
+2026-11-27 17:16:31 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 1
+2026-11-27 17:30:37 end ok (stdout_lora_mirage__k12__s1.log)
+2026-11-27 17:30:37 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 2
+2026-11-27 17:50:34 end ok (stdout_lora_mirage__k12__s2.log)
+2026-11-27 17:50:34 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 3
+2026-11-27 18:10:44 end ok (stdout_lora_mirage__k12__s3.log)
+2026-11-27 18:10:44 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 12 --seed 4
+2026-11-27 18:26:37 end ok (stdout_lora_mirage__k12__s4.log)
+2026-11-27 18:26:37 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 25 --seed 0
+2026-11-27 18:33:47 end ok (stdout_lora_mirage__k25__s0.log)
+2026-11-27 18:33:47 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 25 --seed 1
+2026-11-27 18:41:21 end ok (stdout_lora_mirage__k25__s1.log)
+2026-11-27 18:41:21 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 25 --seed 2
+2026-11-27 18:49:03 end ok (stdout_lora_mirage__k25__s2.log)
+2026-11-27 18:49:03 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 25 --seed 3
+2026-11-27 18:56:53 end ok (stdout_lora_mirage__k25__s3.log)
+2026-11-27 18:56:53 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 25 --seed 4
+2026-11-27 19:02:58 end ok (stdout_lora_mirage__k25__s4.log)
+2026-11-27 19:02:58 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 100 --seed 0
+2026-11-27 19:07:47 end ok (stdout_lora_mirage__k100__s0.log)
+2026-11-27 19:07:47 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 100 --seed 1
+2026-11-27 19:12:36 end ok (stdout_lora_mirage__k100__s1.log)
+2026-11-27 19:12:36 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 100 --seed 2
+2026-11-27 19:17:26 end ok (stdout_lora_mirage__k100__s2.log)
+2026-11-27 19:17:26 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 100 --seed 3
+2026-11-27 19:22:15 end ok (stdout_lora_mirage__k100__s3.log)
+2026-11-27 19:22:15 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k 100 --seed 4
+2026-11-27 19:30:06 end ok (stdout_lora_mirage__k100__s4.log)
+2026-11-27 19:30:06 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lora_mirage --k all --seed 0
+2026-11-27 19:46:00 end ok (stdout_lora_mirage__kall__s0.log)
+2026-11-27 19:46:00 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 25 --seed 0
+2026-11-27 19:51:54 end ok (stdout_lab_scratch__k25__s0.log)
+2026-11-27 19:51:54 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 25 --seed 1
+2026-11-27 19:58:49 end ok (stdout_lab_scratch__k25__s1.log)
+2026-11-27 19:58:49 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 25 --seed 2
+2026-11-27 20:04:44 end ok (stdout_lab_scratch__k25__s2.log)
+2026-11-27 20:04:44 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 25 --seed 3
+2026-11-27 20:10:35 end ok (stdout_lab_scratch__k25__s3.log)
+2026-11-27 20:10:35 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 25 --seed 4
+2026-11-27 20:16:27 end ok (stdout_lab_scratch__k25__s4.log)
+2026-11-27 20:16:27 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 100 --seed 0
+2026-11-27 20:27:30 end ok (stdout_lab_scratch__k100__s0.log)
+2026-11-27 20:27:30 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 100 --seed 1
+2026-11-27 20:38:38 end ok (stdout_lab_scratch__k100__s1.log)
+2026-11-27 20:38:38 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 100 --seed 2
+2026-11-27 20:50:30 end ok (stdout_lab_scratch__k100__s2.log)
+2026-11-27 20:50:30 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 100 --seed 3
+2026-11-27 21:03:05 end ok (stdout_lab_scratch__k100__s3.log)
+2026-11-27 21:03:05 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k 100 --seed 4
+2026-11-27 21:15:36 end ok (stdout_lab_scratch__k100__s4.log)
+2026-11-27 21:15:36 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 25 --seed 0
+2026-11-27 21:22:50 end ok (stdout_lab_imnet__k25__s0.log)
+2026-11-27 21:22:50 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 25 --seed 1
+2026-11-27 21:29:58 end ok (stdout_lab_imnet__k25__s1.log)
+2026-11-27 21:29:58 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 25 --seed 2
+2026-11-27 21:37:22 end ok (stdout_lab_imnet__k25__s2.log)
+2026-11-27 21:37:22 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 25 --seed 3
+2026-11-27 21:44:32 end ok (stdout_lab_imnet__k25__s3.log)
+2026-11-27 21:44:32 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 25 --seed 4
+2026-11-27 21:51:34 end ok (stdout_lab_imnet__k25__s4.log)
+2026-11-27 21:51:34 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 100 --seed 0
+2026-11-27 22:04:02 end ok (stdout_lab_imnet__k100__s0.log)
+2026-11-27 22:04:02 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 100 --seed 1
+2026-11-27 22:16:52 end ok (stdout_lab_imnet__k100__s1.log)
+2026-11-27 22:16:52 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 100 --seed 2
+2026-11-27 22:30:25 end ok (stdout_lab_imnet__k100__s2.log)
+2026-11-27 22:30:25 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 100 --seed 3
+2026-11-27 22:44:54 end ok (stdout_lab_imnet__k100__s3.log)
+2026-11-27 22:44:54 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k 100 --seed 4
+2026-11-27 23:01:01 end ok (stdout_lab_imnet__k100__s4.log)
+2026-11-27 23:01:01 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_scratch --k all --seed 0
+2026-11-28 07:43:22 end ok (stdout_lab_scratch__kall__s0.log)
+2026-11-28 07:43:22 start /home/hoilam/eye/amd_response/scripts/train_pair.py --arch lab_imnet --k all --seed 0
+2026-11-28 15:44:23 end ok (stdout_lab_imnet__kall__s0.log)
+2026-11-28 15:44:26 QUEUE DONE
