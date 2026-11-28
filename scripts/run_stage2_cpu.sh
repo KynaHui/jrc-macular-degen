@@ -1,6 +1,6 @@
 #!/bin/bash
 # CPU part of stage 2 (runs next to run_queue.py): self-training, and the local change features.
-cd /home/hoilam/eye/amd_response
+cd /home/hoilam/eye/macular-degen-classfication
 P="conda run --no-capture-output -n amd python -I"
 J="--jobs 6"
 for m in dinov3_l_sat dinov2_l dinov3_l_lvd effb5_in1k biomedclip; do for t in two three; do
