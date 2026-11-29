@@ -181,8 +181,48 @@ Three classes (fixed features only): the local change feature gives 0.807 agains
 
 `scripts/extract_localdiff.py`, `scripts/train_pair.py`, `scripts/run_queue.py` (GPU queue), `scripts/run_stage2_cpu.sh` (CPU jobs). Results: `results/trained/<run>/` (log, validation curve, test predictions) and `results/trained/<run>.csv`; queue log `results/trained/queue.log`. All rows are in `results/summary.csv` and `experiment_log.md`.
 
-## 10. Next steps
+## 10. Stage 3 (run 2026-11-28)
 
-- Stage 3: RETFound. RETFound-DINOv2 and RETFound-MAE (color photo weights) are accessible for the DRAC table; RETFound-OCT is still refused (access pending).
-- OCTA-500 disease labels (needs an IEEE DataPort download).
-- For the lab data: MIRAGE with LoRA as the first model for OCT; a way to choose the checkpoint without a large validation set.
+### 10.1 RETFound in the stage 1 tables
+
+Same procedure as stage 1 (fixed weights, logistic regression, 100 draws). RETFound weights from Hugging Face (`YukunZhou/RETFound_mae_natureOCT`, `RETFound_mae_natureCFP`, `RETFound_dinov2_meh`), loaded into a timm ViT-L at the native input size 224. RETFound's own loader (`main_finetune.py`) is not strict, like MIRAGE's; `scripts/extract_features.py` checks that every encoder tensor is in the file.
+
+Mean test AUC, logistic regression:
+
+| Dataset, task | Model | k = 5 | k = 25 | k = 100 | All labels |
+|---|---|---|---|---|---|
+| MARIO, two | **MIRAGE-Large** | **0.731** | **0.822** | **0.879** | **0.936** |
+| MARIO, two | RETFound-MAE (OCT weights) | 0.604 | 0.711 | 0.807 | 0.908 |
+| MARIO, three | **MIRAGE-Large** | **0.716** | **0.803** | **0.866** | **0.918** |
+| MARIO, three | RETFound-MAE (OCT weights) | 0.589 | 0.701 | 0.797 | 0.893 |
+| DRAC, two | DINOv2 / DINOv3 satellite (stage 1) | 0.863 / 0.809 | 0.904 / 0.899 | 0.924 / 0.930 | 0.930 / 0.934 |
+| DRAC, two | RETFound-DINOv2 (color photo weights) | 0.728 | 0.835 | 0.897 | 0.910 |
+| DRAC, two | RETFound-MAE (color photo weights) | 0.719 | 0.814 | 0.858 | 0.865 |
+| DRAC, three | RETFound-DINOv2 | 0.704 | 0.781 | – | 0.827 |
+| DRAC, three | RETFound-MAE (color photo) | 0.684 | 0.765 | – | 0.816 |
+
+- **RETFound does not change the model choice.** On OCT pairs RETFound-OCT is second to MIRAGE with all labels, but with few labels it is close to the general models (0.711 at k = 25, against 0.822 for MIRAGE). On OCTA both RETFound versions are below DINOv2 and DINOv3.
+- RETFound was used at 224 pixels, its training size; the other ViTs used 512 or 518. Part of the gap may come from the smaller input.
+- Shuffled-label controls: 0.484 to 0.513, except RETFound-MAE color photo on DRAC two-class (0.552, mean of 10 shuffles on 184 test images). This is the highest control of all runs; it is still far below the real result (0.865).
+
+### 10.2 Vessel measurements on OCTA-500
+
+`scripts/vessel_measures.py` (runs with `../vessel_segmentation/.venv`). Vessel map from the retrained network `cf_octa` of the vessel segmentation project, at its chosen working size, threshold 0.5. All 500 OCTA-500 en-face images (200 of 3 mm, 300 of 6 mm). Results per image in `results/vessel/octa500_measures.csv`, vessel maps in `results/vessel/maps/`.
+
+| Measure | 3 mm, mean (SD) | 6 mm, mean (SD) |
+|---|---|---|
+| Vessel area (fraction of the image) | 0.083 (0.006) | 0.090 (0.009) |
+| Vessel length (mm) | 30.1 (2.1) | 81.2 (7.2) |
+| Length density (mm per mm²) | 3.34 (0.24) | 2.26 (0.20) |
+| Fractal dimension | 1.416 (0.019) | 1.456 (0.025) |
+| Dice against the large-vessel labels | 0.829 | 0.864 |
+
+- **The maps show large vessels, not capillaries.** The network was trained on large-vessel labels. The labels in `vessel_segmentation/data/OCTA500_*/labels/` cover 37 to 42% of the image and are a different label type; the maps are not compared with them.
+- **Orientation found during the check.** The images in `vessel_segmentation/data/OCTA500_*` are the OCTA-FRNet images of the vessel project, turned by 90° (3 mm) or 270° (6 mm) (pixel correlation 0.995 to 1.0 after the turn). Without the turn the Dice is 0.08 to 0.10. The measurements do not depend on the orientation. Anyone who combines the two copies must turn one of them.
+- The 3 mm maps have 28% more vessel area than the labels (6 mm: 2% less). Compare vessel area only between images measured with the same network and the same field size.
+- These numbers are a reference for the lab data. A comparison of normal and disease eyes needs the OCTA-500 disease labels (next step).
+
+## 11. Next steps
+
+- OCTA-500 disease labels: needs your IEEE DataPort download of the OCTA-500 label file. Then: normal against disease on OCTA-500 with DINOv2 / DINOv3 features and with the vessel measurements.
+- For the lab data: MIRAGE with LoRA as the first model for OCT; a way to choose the checkpoint without a large validation set (cross-validation or a fixed number of steps); for OCTA, DINOv3 or DINOv2.

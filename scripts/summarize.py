@@ -17,7 +17,8 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAMES = {"dinov3_l_lvd": "DINOv3 ViT-L (natural images)", "dinov3_l_sat": "DINOv3 ViT-L (satellite images)",
          "dinov2_l": "DINOv2 ViT-L", "effb5_in1k": "EfficientNet-B5 (ImageNet)", "biomedclip": "BiomedCLIP",
-         "mirage_l": "MIRAGE-Large", "lora_mirage": "MIRAGE-Large, LoRA (trained)",
+         "mirage_l": "MIRAGE-Large", "retfound_oct": "RETFound-MAE (OCT weights)", "retfound_cfp": "RETFound-MAE (color photo weights)",
+         "retfound_dinov2": "RETFound-DINOv2 (color photo weights)", "lora_mirage": "MIRAGE-Large, LoRA (trained)",
          "lab_scratch": "Lab network A, random start (trained)", "lab_imnet": "Lab network B, ImageNet start (trained)"}
 
 

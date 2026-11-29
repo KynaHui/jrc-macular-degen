@@ -28,7 +28,37 @@ MODELS = {
     "effb5_in1k": ("timm:tf_efficientnet_b5.in1k", 456),
     "biomedclip": ("openclip:hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224", 224),
     "mirage_l": ("mirage:j-morano/MIRAGE-Large", 512),
+    # stage 3: RETFound (gated on Hugging Face; needs a login with access). Native input size 224.
+    "retfound_oct": ("retfound:YukunZhou/RETFound_mae_natureOCT", 224),
+    "retfound_cfp": ("retfound:YukunZhou/RETFound_mae_natureCFP", 224),
+    "retfound_dinov2": ("retfound:YukunZhou/RETFound_dinov2_meh", 224),
 }
+
+
+def load_retfound(ref):
+    """RETFound weights into a timm ViT-L. RETFound's own loader (main_finetune.py) uses strict=False,
+    so here every encoder tensor must be found in the file with the same shape."""
+    import timm
+    from huggingface_hub import hf_hub_download
+    name = ref.split("/")[1]
+    ck = torch.load(hf_hub_download(ref, name + ".pth"), map_location="cpu", weights_only=False)
+    if "teacher" in ck:  # DINOv2 version
+        sd = {k.replace("backbone.", ""): v for k, v in ck["teacher"].items() if k.startswith("backbone.")}
+        m = timm.create_model("vit_large_patch14_dinov2.lvd142m", pretrained=False, num_classes=0, img_size=224)
+    else:  # MAE version
+        sd = ck["model"]
+        m = timm.create_model("vit_large_patch16_224", pretrained=False, num_classes=0)
+    sd = {k.replace("mlp.w12.", "mlp.fc1.").replace("mlp.w3.", "mlp.fc2."): v for k, v in sd.items()}
+    own = m.state_dict()
+    if sd["pos_embed"].shape != own["pos_embed"].shape:
+        from timm.layers import resample_abs_pos_embed
+        g = int(round((own["pos_embed"].shape[1] - 1) ** 0.5))
+        sd["pos_embed"] = resample_abs_pos_embed(sd["pos_embed"], (g, g), num_prefix_tokens=1)
+    sd = {k: v for k, v in sd.items() if k in own}
+    missing = [k for k in own if k not in sd or sd[k].shape != own[k].shape]
+    assert not missing, ("RETFound weights not found", missing[:10])
+    m.load_state_dict(sd, strict=True)
+    return m
 
 
 class Images(Dataset):
@@ -67,6 +97,14 @@ def build(name):
         else:
             f = m
         return m, f, cfg["mean"], cfg["std"], False
+    if kind == "retfound":
+        m = load_retfound(ref)
+        npre = m.num_prefix_tokens
+
+        def f(x):
+            t = m.forward_features(x)
+            return torch.cat([t[:, 0], t[:, npre:].mean(1)], 1)
+        return m, f, (0.485, 0.456, 0.406), (0.229, 0.224, 0.225), False
     if kind == "openclip":
         import open_clip
         m, _, pre = open_clip.create_model_and_transforms(ref)

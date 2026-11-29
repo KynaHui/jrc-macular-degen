@@ -11,3 +11,4 @@ third_party/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+results/vessel/maps/

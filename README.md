@@ -8,6 +8,7 @@ Few-label tests of pretrained models on public OCT pairs (MARIO task 1) and OCTA
 conda env create -f environment.yml          # environment "amd"; exact versions in requirements.lock.txt
 git clone https://github.com/j-morano/MIRAGE.git third_party/MIRAGE
 git -C third_party/MIRAGE checkout 35ad1c52d8e30cf76dc6fba6ee2e034453b236d3
+git clone https://github.com/rmaphoh/RETFound.git third_party/RETFound   # reference only; commit 42bae98869ec3b0691898670508230e985222b4d
 bash scripts/get_data.sh                     # MARIO and DRAC from Zenodo into ../data/, with md5 check
 ```
 
@@ -19,6 +20,8 @@ RETFound (stage 3) needs a Hugging Face login with access to the `YukunZhou/RETF
 |---|---|
 | `scripts/run_drac.sh`, `scripts/run_mario.sh` | Stage 1: index, fixed features, few-label tests, summary |
 | `scripts/run_queue.py`, `scripts/run_stage2_cpu.sh` | Stage 2: local change features, LoRA, lab network; self-training |
+| `scripts/run_stage3_retfound.sh` | Stage 3: RETFound features and few-label tests |
+| `scripts/vessel_measures.py` | Stage 3: vessel measurements on OCTA-500 (run with `../vessel_segmentation/.venv/bin/python -I`) |
 | `scripts/summarize.py` | Rebuilds `results/summary.csv`, `figures/` and `experiment_log.md` from the result files |
 
 Not in git: `features/` (rebuilt by `extract_features.py`, 1.7 GB), `third_party/`, model weights, and the invalid MIRAGE results of stage 1 (`results/invalid_*`, kept on disk).
