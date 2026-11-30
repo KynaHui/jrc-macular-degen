@@ -121,7 +121,7 @@ def one(method, X, cases, pool, ev, k, seed, C):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", required=True)
-    ap.add_argument("--task", required=True, choices=["two", "three"])
+    ap.add_argument("--task", required=True, choices=["two", "three", "amd"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--method", required=True, choices=["logreg", "ncm", "self"])
     ap.add_argument("--jobs", type=int, default=10)

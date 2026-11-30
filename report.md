@@ -224,7 +224,7 @@ Mean test AUC, logistic regression:
 
 ### 10.3 OCTA-500 3 mm: normal against disease (run 2026-11-29)
 
-**Data.** `Text labels.xlsx` from `OCTA_3mm_part3.zip` (IEEE DataPort). It covers the 200 eyes of the 3 mm field (IDs 10301 to 10500): 160 normal, 29 DR (diabetic retinopathy), 6 AMD, 5 CNV. The 6 mm labels are in another part of the download and are not used yet. Images: the 3 mm en-face images of the vessel project. Task: normal (0) against any disease (1). One eye per ID and no patient number, so the split is by eye: per class, seed 0, 100 pool, 40 validation, 60 test eyes. The pool has 20 diseased eyes, so the largest k is 12. The test set has 12 diseased eyes, so the ranges are wide.
+**Data.** `Text labels.xlsx` from `OCTA_3mm_part3.zip` (IEEE DataPort). It covers the 200 eyes of the 3 mm field (IDs 10301 to 10500): 160 normal, 29 DR (diabetic retinopathy), 6 AMD, 5 CNV. The 6 mm labels are used in 10.5. Images: the 3 mm en-face images of the vessel project. Task: normal (0) against any disease (1). One eye per ID and no patient number, so the split is by eye: per class, seed 0, 100 pool, 40 validation, 60 test eyes. The pool has 20 diseased eyes, so the largest k is 12. The test set has 12 diseased eyes, so the ranges are wide.
 
 **Method.** As in stage 1: fixed weights, logistic regression, 100 draws per k. The control uses 300 label shuffles (`fewshot.py --shuffles 300`). With 10 shuffles, as for the other datasets, the controls were 0.51 to 0.61: one shuffle has a standard deviation of 0.12 to 0.21 AUC on this test set, so a mean of 10 is too noisy.
 
@@ -267,6 +267,57 @@ Controls (300 shuffles): 0.491 to 0.505.
 - The joined layers are numerically equal or higher for every model, at k = 12 and with all labels. The full-retina map alone is the weakest layer for every model.
 - With 12 diseased test eyes, mostly DR, this test is weak. The 6 mm eyes (more AMD and CNV) are the better test of the outer layer.
 - For the lab data: keep encoding each layer separately and joining them. It is never worse here, and it costs only more features.
+
+### 10.5 OCTA-500 6 mm: normal against disease, and AMD or CNV against normal (run 2026-11-29)
+
+**Data.** `Text labels.xlsx` from `OCTA_6mm_part8.zip` (IEEE DataPort), 300 eyes (IDs 10001 to 10300): 91 normal, 43 AMD, 11 CNV, 35 DR, 14 CSC, 10 RVO, 96 other. Images: the three OCTA projection maps of the release (full, inner, outer retina). The single-image rows use the inner-retina map, the same layer as in 10.3. Split by eye within each disease class, seed 0: 152 pool, 60 validation, 88 test eyes. Two tasks:
+
+- `two`: normal (0) against any disease (1). Test set: 27 normal, 61 diseased.
+- `amd`: normal (0) against AMD or CNV (1); eyes with other diseases are left out. Test set: 27 normal, 15 AMD or CNV. The pool has 28 AMD or CNV eyes, so k = 25 is possible.
+
+Method as in 10.3 (logistic regression, 100 draws, 300 label shuffles). `scripts/run_octa500_6mm.sh`. Controls: 0.492 to 0.508 for all 44 logistic-regression runs.
+
+Mean test AUC, logistic regression, single image (inner retina):
+
+| Features | two, k = 12 | two, k = 25 | two, all | amd, k = 12 | amd, k = 25 | amd, all |
+|---|---|---|---|---|---|---|
+| BiomedCLIP | 0.670 | 0.746 | **0.811** | 0.723 | 0.764 | 0.777 |
+| EfficientNet-B5 (ImageNet) | **0.697** | **0.751** | 0.803 | **0.741** | **0.784** | **0.839** |
+| DINOv3 ViT-L (satellite images) | 0.680 | 0.740 | 0.771 | 0.641 | 0.715 | 0.760 |
+| DINOv3 ViT-L (natural images) | 0.680 | 0.736 | 0.789 | 0.636 | 0.694 | 0.706 |
+| DINOv2 ViT-L | 0.627 | 0.706 | 0.775 | 0.626 | 0.735 | 0.792 |
+| RETFound-DINOv2 | 0.662 | 0.696 | 0.686 | 0.642 | 0.685 | 0.711 |
+| Vessel measurements (4 numbers) | 0.506 | 0.512 | 0.562 | 0.631 | 0.699 | 0.713 |
+
+Mean test AUC by layer, logistic regression, task `amd` (in brackets: task `two`), k = 25:
+
+| Model | Full | Inner | Outer | Three joined |
+|---|---|---|---|---|
+| DINOv2 ViT-L | 0.847 (0.770) | 0.735 (0.706) | 0.786 (0.744) | **0.856** (**0.805**) |
+| BiomedCLIP | 0.849 (0.747) | 0.764 (0.746) | 0.814 (0.695) | 0.843 (0.778) |
+| DINOv3 ViT-L (natural images) | 0.799 (0.782) | 0.694 (0.736) | 0.814 (0.744) | 0.844 (0.785) |
+| DINOv3 ViT-L (satellite images) | 0.713 (0.758) | 0.715 (0.740) | 0.766 (0.761) | 0.772 (0.782) |
+
+Plots: `figures/octa500_6m_two_auc_vs_k.png`, `figures/octa500_6m_amd_auc_vs_k.png`.
+
+- **The 6 mm tasks are harder than the 3 mm task.** The best single-image AUC with all labels is 0.81 (two) and 0.84 (amd), against 0.94 on 3 mm. The `two` task includes 96 "other" eyes with many different diseases.
+- **The inner-retina map alone is a poor choice here.** It is the weakest or second-weakest layer for every model on task `amd`. This is expected: CNV lies below the inner retina.
+- **Joining the three layers works.** By the rule fixed in the plan (joined better than the best single layer at k = 12 by more than half the 95% range), there is no clear difference from the best single layer: the difference at k = 12 is −0.018 to +0.019, and half the range is 0.09 to 0.15. But which single layer is best changes with the model and the task, and at k = 12 and 25 the joined features are always within 0.02 of the best one (with all labels, once 0.06 below: DINOv3 satellite on `two`). Against the inner layer alone, joining adds 0.06 to 0.15 AUC at k = 25 on task `amd`.
+- **Model order.** With single inner-retina images, EfficientNet-B5 and BiomedCLIP are best and the DINO models lower. With the three layers joined, DINOv2, DINOv3 (natural) and BiomedCLIP are close (0.84 to 0.86 at k = 25 on `amd`) and the DINOv3 satellite weights are lowest (0.77). The 95% ranges overlap.
+- The four vessel measurements are near chance for `two` (0.56) and weak for `amd` (0.71).
+
+### 10.6 OCTA model choice over all OCTA tasks
+
+| Task | Best (k = 25 or largest k) | Close to it |
+|---|---|---|
+| DRAC, diabetic retinopathy grade (single image, wide field) | DINOv2 0.904 | DINOv3 satellite 0.899, DINOv3 natural 0.885 |
+| OCTA-500 3 mm, normal against disease (k = 12), three layers joined | DINOv3 satellite 0.917 | DINOv3 natural 0.893, BiomedCLIP 0.890 |
+| OCTA-500 6 mm, normal against disease, three layers joined | DINOv2 0.805 | DINOv3 natural 0.785, DINOv3 satellite 0.782 |
+| OCTA-500 6 mm, AMD or CNV against normal, three layers joined | DINOv2 0.856 | DINOv3 natural 0.844, BiomedCLIP 0.843 |
+
+- No model is best on every task, and the ranges overlap.
+- **DINOv2 ViT-L** is the best or within 0.02 of the best on three of the four tasks, including AMD or CNV against normal. On 3 mm it is 0.05 below the best. DINOv3 with natural-image weights is within 0.03 of the best on all four. The satellite weights are best on 3 mm but lowest on the AMD task.
+- For the lab's OCTA: **DINOv2 ViT-L with the layers encoded separately and joined**, fixed in advance; DINOv3 (natural images) as the second model. The layer choice matters more than the model choice on the AMD task.
 
 ## 11. Procedure for a small labeled set (run 2026-11-29)
 
@@ -342,5 +393,5 @@ The lab set has about 50 images. It cannot give a validation set. Stages 1 and 2
 
 ## 12. Next steps
 
-- OCTA-500 6 mm labels (more AMD and CNV eyes): needs the 6 mm part of the download that holds the label spreadsheet.
-- For the lab data: MIRAGE with LoRA as the first model for OCT; a way to choose the checkpoint without a large validation set (cross-validation or a fixed number of steps); for OCTA, DINOv3 or DINOv2.
+- For the lab data: MIRAGE with LoRA, 50 fixed steps, as the first model for OCT (section 11.6); for OCTA, DINOv2 with the layers joined (section 10.6).
+- The lab's answers on the task definition and the data (pairs, layers, patients) decide the rest.

@@ -14,7 +14,7 @@ bash scripts/get_data.sh                     # MARIO and DRAC from Zenodo into .
 
 RETFound (stage 3) needs a Hugging Face login with access to the `YukunZhou/RETFound_*` models.
 
-OCTA-500 disease labels: `Text labels.xlsx` inside `OCTA_3mm_part3.zip` from IEEE DataPort (free account). The zip is password-protected; the password comes from the dataset authors and is not stored in this repository. Only the spreadsheet is needed: `7z e -p<password> -o../data/OCTA500_labels/text_labels OCTA_3mm_part3.zip "OCTA_3mm/Text labels.xlsx"`. It covers the 200 eyes of the 3 mm field.
+OCTA-500 disease labels: `Text labels.xlsx` inside `OCTA_3mm_part3.zip` from IEEE DataPort (free account). The zip is password-protected; the password comes from the dataset authors and is not stored in this repository. Only the spreadsheet is needed: `7z e -p<password> -o../data/OCTA500_labels/text_labels OCTA_3mm_part3.zip "OCTA_3mm/Text labels.xlsx"`. It covers the 200 eyes of the 3 mm field. The 6 mm labels are in `OCTA_6mm_part8.zip` (also password-protected): extract `OCTA_6mm/Text labels.xlsx` into `../data/OCTA500_labels/text_labels_6mm/` and `OCTA_6mm/Projection Maps/*` into `../data/OCTA500_labels/unpacked_6mm/` (`7z x`).
 
 ## Runs
 
@@ -26,6 +26,7 @@ OCTA-500 disease labels: `Text labels.xlsx` inside `OCTA_3mm_part3.zip` from IEE
 | `scripts/vessel_measures.py` | Stage 3: vessel measurements on OCTA-500 (run with `../vessel_segmentation/.venv/bin/python -I`) |
 | `scripts/run_octa500.sh` | Stage 3: OCTA-500 3 mm, normal against disease (index, features, few-label tests with 300 label shuffles as control) |
 | `scripts/run_octa500_layers.sh` | OCTA-500 3 mm: the three depth layers alone and joined (`scripts/join_slabs.py`) |
+| `scripts/run_octa500_6mm.sh` | OCTA-500 6 mm: normal against disease and AMD or CNV against normal; single images and the three layers joined (`index_octa500.py --field 6mm`) |
 | `scripts/run_small_set.sh r1\|r2\|r3` | Procedure for a small labeled set on MARIO: LoRA with fixed steps; simulated small sets with cross-validation by patient (`scripts/small_set.py`, which also has the `eval` mode for the lab data) |
 | `scripts/summarize.py` | Rebuilds `results/summary.csv`, `figures/` and `experiment_log.md` from the result files |
 

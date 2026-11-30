@@ -1,6 +1,6 @@
 # Progress report: AMD anti-VEGF response project
 
-Date: 2026-11-28. Project with Bo Wen and Dr. Amr Ali.
+Date: 2026-11-29. Project with Bo Wen and Dr. Amr Ali.
 Folder: `/home/hoilam/eye/macular-degen-classfication/` (git repository, not pushed).
 Detailed results: `report.md`. All tables: `experiment_log.md`. Research plan: `../amd-antivegf-response-plan.md`.
 
@@ -21,7 +21,8 @@ Detailed results: `report.md`. All tables: `experiment_log.md`. Research plan: `
 | Stage 2 | 2026-11-27 to 28 | Self-training, a local change feature, LoRA fine-tuning of MIRAGE, and a rebuild of the lab's 2026 network (two EfficientNet-B5). About 20 GPU hours. |
 | Stage 3 | 2026-11-28 | RETFound (after Hugging Face access) and vessel measurements on OCTA-500. |
 | Git | 2026-11-28 | Repository in the project folder. |
-| OCTA-500 | 2026-11-29 | Disease labels of the 3 mm eyes; normal against disease with six models and the vessel measurements. |
+| OCTA-500 | 2026-11-29 | Disease labels of the 3 mm and 6 mm eyes; normal against disease, AMD or CNV against normal, depth layers. |
+| Small-set procedure | 2026-11-29 | LoRA without a validation set; cross-validation by patient tested on MARIO at the lab's size. |
 
 ## 3. Data
 
@@ -29,9 +30,9 @@ Detailed results: `report.md`. All tables: `experiment_log.md`. Research plan: `
 |---|---|---|---|
 | MARIO task 1 | OCT B-scan pairs from two visits of one eye | 29,847 pairs, 136 patients; labels reduced / stable / worsened | Closest public task to the lab task. Split by patient into pool (68), validation (34) and test (34). |
 | DRAC 2022 | OCTA, wide field | 611 images; diabetic retinopathy grade | OCTA model choice. No pairs; split by image. |
-| OCTA-500 | OCTA en-face, 3 mm and 6 mm | 500 images; disease labels for the 200 eyes of 3 mm (160 normal, 29 DR, 6 AMD, 5 CNV) | Vessel measurements (all 500). Normal against disease (3 mm). 6 mm labels not yet downloaded. |
+| OCTA-500 | OCTA en-face, 3 mm and 6 mm | 500 images; disease labels for all eyes. 3 mm: 200 eyes (160 normal, 29 DR, 6 AMD, 5 CNV). 6 mm: 300 eyes (91 normal, 43 AMD, 11 CNV, 155 other diseases) | Vessel measurements (all 500). Normal against disease (3 mm and 6 mm). AMD or CNV against normal (6 mm). Depth layers. |
 
-Tasks: `two` (MARIO: reduced against stable or worsened; DRAC: no retinopathy against any) and `three` (all three classes).
+Tasks: `two` (MARIO: reduced against stable or worsened; DRAC: no retinopathy against any; OCTA-500: normal against any disease), `three` (all three classes) and `amd` (OCTA-500 6 mm: AMD or CNV against normal).
 
 ## 4. Main results
 
@@ -119,15 +120,33 @@ The lab set cannot give a validation set. So the settings were fixed in advance 
 
 Each layer (full, inner, outer retina) encoded separately and joined: no clear difference from the best single layer (inner retina) by the rule fixed in advance. Joined is never lower, so it stays the method for the lab's OCTA.
 
+### 4.7 OCTA-500 6 mm: AMD or CNV against normal (2026-11-29; `report.md` sections 10.5 and 10.6)
+
+300 eyes. Test set for the AMD task: 27 normal, 15 AMD or CNV. Mean test AUC, k = 25:
+
+| Model | Inner retina only | Three layers joined |
+|---|---|---|
+| **DINOv2 ViT-L** | 0.735 | **0.856** |
+| DINOv3 ViT-L (natural images) | 0.694 | 0.844 |
+| BiomedCLIP | 0.764 | 0.843 |
+| DINOv3 ViT-L (satellite images) | 0.715 | 0.772 |
+| EfficientNet-B5 (ImageNet) | 0.784 | not run |
+| Vessel measurements (4 numbers) | 0.699 | – |
+
+- **The layers matter for AMD.** The inner-retina image alone is the weakest layer, as expected (CNV lies below it). Joining the three layers adds 0.06 to 0.15 AUC. The best single layer changes with the model, and joined is always within 0.02 of it.
+- Normal against any disease is harder on 6 mm (best 0.81 with all labels), because 96 eyes have many different "other" diseases.
+- Controls with shuffled labels: 0.49 to 0.51.
+- **Over all four OCTA tasks** (DRAC, OCTA-500 3 mm, 6 mm two tasks), DINOv2 is the best or within 0.02 of the best on three, and DINOv3 (natural images) is within 0.03 of the best on all four. No model is best everywhere.
+
 ## 5. Recommendation for the lab data
 
 1. **OCT pairs:** MIRAGE-Large with LoRA. The input is the before and after features and their difference, followed by a linear layer.
-2. **OCTA pairs:** DINOv3 or DINOv2 as the first model. This is still to be confirmed on OCTA pairs, because no public OCTA pair data exists.
+2. **OCTA pairs:** DINOv2 ViT-L, with each layer image encoded separately and the features joined; DINOv3 (natural images) as the second model. Chosen over four OCTA tasks (section 4.7). Still to be confirmed on OCTA pairs, because no public OCTA pair data exists.
 3. **Not recommended for 50 images:**
    - the two-EfficientNet network trained from scratch;
    - self-training.
 4. **No validation set needed.** LoRA with 50 fixed training steps; score by leave-one-patient-out cross-validation (`scripts/small_set.py eval`). Tested on MARIO (section 4.5).
-5. **OCTA layers:** encode each layer image separately and join the features.
+5. **OCTA layers:** encode each layer image separately and join the features. On the AMD task this matters more than the choice of model.
 
 ## 6. Problems found and fixed
 
@@ -144,7 +163,7 @@ Each layer (full, inner, outer retina) encoded separately and joined: no clear d
 - **MARIO labels are not response labels.** They describe the change in disease activity on OCT between two visits. This is related to the response to injections but not the same.
 - **No public OCTA pair dataset exists.** So the OCTA model choice comes from single images (DRAC), not from pairs.
 - **DRAC is split by image, not by patient.** Its numbers may be slightly too high.
-- **OCTA-500 3 mm has only 12 diseased test eyes,** most with DR. Only 11 of its eyes have AMD or CNV.
+- **OCTA-500 test sets are small:** 12 diseased eyes in 3 mm, 15 AMD or CNV eyes in 6 mm. The ranges are wide. OCTA-500 has no patient number, so its split is by eye.
 - **The trained-network results use 5 draws**, against 100 for fixed features, so they are less certain.
 - **Only the two-class task was used for the trained networks.**
 
@@ -152,7 +171,6 @@ Each layer (full, inner, outer retina) encoded separately and joined: no clear d
 
 | Item | Who | Then |
 |---|---|---|
-| OCTA-500 6 mm disease labels (the 6 mm part of the download that holds `Text labels.xlsx`) | You | AMD or CNV against normal on more eyes (3 mm is done) |
 | Definition of "responder" | Dr. Ali | Final task definition (two classes or three) |
 | What the 50 images are (pairs or single images; OCT, OCTA or both) | Bo, Dr. Ali | Training setup for the lab data |
 | Whether the 1,033 pairs of the 2026 paper can be used | Bo, Dr. Ali | Much more training data, if yes |
@@ -165,6 +183,6 @@ Each layer (full, inner, outer retina) encoded separately and joined: no clear d
 | `report.md` | Full results, methods and limits of stages 1 to 3 |
 | `experiment_log.md`, `results/summary.csv` | All tables, built by `scripts/summarize.py` from the result files |
 | `figures/` | AUC against number of labels, per dataset and task |
-| `scripts/` | All code: download, index, features, few-label tests, training, queue, vessel measurements |
+| `scripts/` | All code: download, index, features, few-label tests, training, queue, vessel measurements, small-set procedure |
 | `results/fewshot/`, `results/trained/`, `results/vessel/` | Result files of every run |
 | `README.md` | How to rebuild the setup |
