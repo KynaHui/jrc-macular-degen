@@ -46,6 +46,29 @@ lab[["case_id", "patient", "group", "split", "label_two", "label_three", "diseas
     os.path.join(ROOT, "index", "octa500_cases.csv"), index=False)
 open(os.path.join(ROOT, "index", "octa500_images.txt"), "w").write("\n".join(lab.img_a) + "\n")
 
+# Depth layers (plan of 2026-11-29, part 3.1): the three OCTA projection maps of the release, same eye order.
+# Feature files: features/octa500_<layer>/<model>.npy (extract_features.py --dataset octa500_<layer>).
+PM = "/home/hoilam/eye/data/OCTA500_labels/unpacked_3mm/OCTA_3mm/Projection Maps"
+LAYERS = {"full": "OCTA(FULL)", "ilm": "OCTA(ILM_OPL)", "opl": "OCTA(OPL_BM)"}
+if os.path.isdir(PM):
+    from PIL import Image
+
+    def arr(p, size=256):
+        return np.asarray(Image.open(p).convert("L").resize((size, size)), dtype=np.float64).ravel()
+
+    for key, folder in LAYERS.items():
+        paths = [os.path.join(PM, folder, f"{i}.bmp") for i in lab.ID]
+        assert all(os.path.exists(p) for p in paths), folder
+        open(os.path.join(ROOT, "index", f"octa500_{key}_images.txt"), "w").write("\n".join(paths) + "\n")
+    # which layer are the images used above? best correlation over the four 90-degree turns, 20 eyes
+    for key, folder in LAYERS.items():
+        cs = []
+        for i, p in zip(lab.ID[:20], lab.img_a[:20]):
+            a = np.asarray(Image.open(p).convert("L").resize((256, 256)), dtype=np.float64)
+            b = arr(os.path.join(PM, folder, f"{i}.bmp"))
+            cs.append(max(np.corrcoef(np.rot90(a, r).ravel(), b)[0, 1] for r in range(4)))
+        print(f"images used above against {folder}: mean correlation {np.mean(cs):.3f}")
+
 vm = pd.read_csv(os.path.join(ROOT, "results", "vessel", "octa500_measures.csv"))
 vm = vm[vm.dataset == "OCTA500_3M"].set_index("id")
 F = vm.loc[lab.ID, VESSEL].values.astype(np.float32)

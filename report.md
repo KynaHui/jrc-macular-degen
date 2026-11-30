@@ -246,6 +246,28 @@ Plot: `figures/octa500_two_auc_vs_k.png`. Ranges over the draws are in `experime
 - **The four vessel measurements alone separate normal from disease weakly** (0.67 with all labels). The image features from the pretrained models are much better on this task.
 - Most diseased eyes here are DR (29 of 40). Only 11 are AMD or CNV, too few for a separate AMD test. The 6 mm field has more AMD and CNV eyes.
 
+### 10.4 OCTA-500 3 mm: depth layers alone and joined (run 2026-11-29)
+
+**Question.** The lab's device gives several top-view images (layers) per OCTA scan. The research plan says: encode each layer separately and join the feature vectors. This had not been tested.
+
+**Data.** The release has three OCTA projection maps per eye: full retina, inner retina (ILM to OPL) and outer retina (OPL to BM). In wet AMD, the new vessels (CNV) appear in the outer layer, which has no vessels in a healthy eye. The images used in section 10.3 are the inner-retina maps (pixel correlation 1.000 on 20 eyes, after a 90° turn; 0.81 with the full map, 0.73 with the outer map). Same eyes, split and task as in 10.3. "Joined" = the three feature vectors side by side. `scripts/run_octa500_layers.sh`.
+
+Mean test AUC, logistic regression, k = 12 (in brackets: all labels):
+
+| Model | Full | Inner (10.3) | Outer | Three joined |
+|---|---|---|---|---|
+| DINOv3 ViT-L (satellite images) | 0.849 (0.906) | 0.912 (0.922) | 0.895 (0.939) | 0.917 (0.972) |
+| DINOv3 ViT-L (natural images) | 0.817 (0.882) | 0.867 (0.944) | 0.861 (0.922) | 0.893 (0.944) |
+| DINOv2 ViT-L | 0.797 (0.842) | 0.848 (0.899) | 0.814 (0.880) | 0.864 (0.931) |
+| BiomedCLIP | 0.787 (0.804) | 0.884 (0.911) | 0.855 (0.892) | 0.890 (0.911) |
+
+Controls (300 shuffles): 0.491 to 0.505.
+
+- **Rule fixed in the plan:** the joined layers count as better only if they beat the best single layer at k = 12 by more than half the 95% range of the draws. For all four models the difference is +0.005 to +0.025 and half the range is 0.058 to 0.093. So: **no clear difference** on this set.
+- The joined layers are numerically equal or higher for every model, at k = 12 and with all labels. The full-retina map alone is the weakest layer for every model.
+- With 12 diseased test eyes, mostly DR, this test is weak. The 6 mm eyes (more AMD and CNV) are the better test of the outer layer.
+- For the lab data: keep encoding each layer separately and joining them. It is never worse here, and it costs only more features.
+
 ## 11. Next steps
 
 - OCTA-500 6 mm labels (more AMD and CNV eyes): needs the 6 mm part of the download that holds the label spreadsheet.

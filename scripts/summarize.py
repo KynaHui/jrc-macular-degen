@@ -25,7 +25,13 @@ NAMES = {"dinov3_l_lvd": "DINOv3 ViT-L (natural images)", "dinov3_l_sat": "DINOv
          "lora_mirage_fix100": "MIRAGE-Large, LoRA, 100 fixed steps (trained)"}
 
 
+LAYER_NAMES = {"full": "full retina layer", "ilm": "inner retina layer", "opl": "outer retina layer", "3slabs": "three layers joined"}
+
+
 def nm(m):
+    if "__" in m and m.split("__")[1] in LAYER_NAMES:
+        base, lay = m.split("__")
+        return f"{NAMES.get(base, base)}, {LAYER_NAMES[lay]}"
     return NAMES.get(m[:-3], m[:-3]) + " + local change" if m.endswith("+ld") else NAMES.get(m, m)
 
 
