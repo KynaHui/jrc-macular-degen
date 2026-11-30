@@ -1,0 +1,5 @@
+17:49:50 lora_mirage_fixed__k25__s2: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+17:49:55 trainable parameters 1,204,226; batch 16; steps 100 (4 per epoch); validation every 25
+17:51:32 step 50/100 loss 0.048 test AUC 0.848 balanced accuracy 0.761 97s
+17:53:10 step 100/100 loss 0.002 test AUC 0.840 balanced accuracy 0.749 195s
+17:53:10 done (fixed steps)

@@ -98,6 +98,27 @@ Mean test AUC. k = 12 is the largest possible (20 diseased eyes in the pool). Th
 - The four vessel measurements alone are weak (0.67).
 - Controls with shuffled labels: 0.49 to 0.51 (300 shuffles; 10 shuffles were too noisy on 60 test eyes).
 
+### 4.5 Procedure for a small labeled set (2026-11-29; `report.md` section 11)
+
+The lab set cannot give a validation set. So the settings were fixed in advance (LoRA: 50 training steps; logistic regression: C = 10) and the procedure was tested on MARIO at the lab's size.
+
+| Result | k = 12 (24 pairs) | k = 25 (50 pairs) |
+|---|---|---|
+| LoRA with 50 fixed steps, no validation set: test AUC | 0.846 | 0.861 |
+| LoRA with the checkpoint chosen on 1,000 validation cases (stage 2) | 0.849 | 0.863 |
+| Fixed features + logistic regression, same draws | 0.821 | 0.837 |
+| Cross-validation by patient on 15 patients, logistic regression: mean score minus true score | −0.07 | −0.04 |
+| Range that contains 95% of these differences | −0.36 to +0.14 | −0.18 to +0.09 |
+| Share of small sets whose 95% interval lies above 0.5 (real labels / shuffled labels) | 53% / 6.5% | 93% / 5% |
+
+- LoRA does not need a validation set: 50 fixed steps lose at most 0.003 AUC. It stays the recommended method (it beats logistic regression on all 10 draws).
+- A cross-validated score on 50 pairs is on average slightly too low, and one score can be off by about 0.2.
+- With about 25 pairs, a real signal is found in only half of the small sets.
+
+### 4.6 Depth layers on OCTA-500 3 mm (2026-11-29; `report.md` section 10.4)
+
+Each layer (full, inner, outer retina) encoded separately and joined: no clear difference from the best single layer (inner retina) by the rule fixed in advance. Joined is never lower, so it stays the method for the lab's OCTA.
+
 ## 5. Recommendation for the lab data
 
 1. **OCT pairs:** MIRAGE-Large with LoRA. The input is the before and after features and their difference, followed by a linear layer.
@@ -105,7 +126,8 @@ Mean test AUC. k = 12 is the largest possible (20 diseased eyes in the pool). Th
 3. **Not recommended for 50 images:**
    - the two-EfficientNet network trained from scratch;
    - self-training.
-4. **Choosing the checkpoint.** On MARIO, 1,000 labeled validation cases were used to choose the training checkpoint. With 50 images, use cross-validation or a fixed number of training steps instead.
+4. **No validation set needed.** LoRA with 50 fixed training steps; score by leave-one-patient-out cross-validation (`scripts/small_set.py eval`). Tested on MARIO (section 4.5).
+5. **OCTA layers:** encode each layer image separately and join the features.
 
 ## 6. Problems found and fixed
 

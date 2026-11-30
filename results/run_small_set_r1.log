@@ -1,0 +1,91 @@
+17:43:13 lora_mirage_fixed__k25__s0: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 717.56it/s]
+17:43:17 trainable parameters 1,204,226; batch 16; steps 100 (4 per epoch); validation every 25
+17:44:44 step 50/100 loss 0.060 test AUC 0.857 balanced accuracy 0.770 87s
+17:46:19 step 100/100 loss 0.003 test AUC 0.854 balanced accuracy 0.759 183s
+17:46:19 done (fixed steps)
+17:46:26 lora_mirage_fixed__k25__s1: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1323.54it/s]
+17:46:34 trainable parameters 1,204,226; batch 16; steps 100 (4 per epoch); validation every 25
+17:48:09 step 50/100 loss 0.025 test AUC 0.845 balanced accuracy 0.762 95s
+17:49:46 step 100/100 loss 0.001 test AUC 0.835 balanced accuracy 0.750 192s
+17:49:46 done (fixed steps)
+17:49:50 lora_mirage_fixed__k25__s2: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2305.20it/s]
+17:49:55 trainable parameters 1,204,226; batch 16; steps 100 (4 per epoch); validation every 25
+17:51:32 step 50/100 loss 0.048 test AUC 0.848 balanced accuracy 0.761 97s
+17:53:10 step 100/100 loss 0.002 test AUC 0.840 balanced accuracy 0.749 195s
+17:53:10 done (fixed steps)
+17:53:20 lora_mirage_fixed__k25__s3: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1515.42it/s]
+17:53:30 trainable parameters 1,204,226; batch 16; steps 100 (4 per epoch); validation every 25
+17:55:09 step 50/100 loss 0.025 test AUC 0.876 balanced accuracy 0.786 99s
+17:56:53 step 100/100 loss 0.002 test AUC 0.882 balanced accuracy 0.795 203s
+17:56:53 done (fixed steps)
+17:56:57 lora_mirage_fixed__k25__s4: train 50 cases [25, 25], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2464.70it/s]
+17:57:02 trainable parameters 1,204,226; batch 16; steps 100 (4 per epoch); validation every 25
+17:58:44 step 50/100 loss 0.050 test AUC 0.881 balanced accuracy 0.779 102s
+18:00:28 step 100/100 loss 0.002 test AUC 0.876 balanced accuracy 0.783 206s
+18:00:28 done (fixed steps)
+18:00:32 lora_mirage_fixed__k12__s0: train 24 cases [12, 12], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2397.77it/s]
+18:00:37 trainable parameters 1,204,226; batch 16; steps 100 (2 per epoch); validation every 25
+18:02:27 step 50/100 loss 0.002 test AUC 0.849 balanced accuracy 0.776 110s
+18:04:08 step 100/100 loss 0.000 test AUC 0.848 balanced accuracy 0.774 211s
+18:04:08 done (fixed steps)
+18:04:11 lora_mirage_fixed__k12__s1: train 24 cases [12, 12], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1181.08it/s]
+18:04:15 trainable parameters 1,204,226; batch 16; steps 100 (2 per epoch); validation every 25
+18:05:51 step 50/100 loss 0.006 test AUC 0.856 balanced accuracy 0.764 96s
+18:07:26 step 100/100 loss 0.000 test AUC 0.853 balanced accuracy 0.759 191s
+18:07:26 done (fixed steps)
+18:07:30 lora_mirage_fixed__k12__s2: train 24 cases [12, 12], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 630.41it/s]
+18:07:33 trainable parameters 1,204,226; batch 16; steps 100 (2 per epoch); validation every 25
+18:09:08 step 50/100 loss 0.002 test AUC 0.859 balanced accuracy 0.761 95s
+18:10:43 step 100/100 loss 0.001 test AUC 0.855 balanced accuracy 0.758 189s
+18:10:43 done (fixed steps)
+18:10:46 lora_mirage_fixed__k12__s3: train 24 cases [12, 12], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1014.40it/s]
+18:10:50 trainable parameters 1,204,226; batch 16; steps 100 (2 per epoch); validation every 25
+18:12:26 step 50/100 loss 0.002 test AUC 0.828 balanced accuracy 0.740 96s
+18:14:02 step 100/100 loss 0.000 test AUC 0.832 balanced accuracy 0.745 192s
+18:14:02 done (fixed steps)
+18:14:05 lora_mirage_fixed__k12__s4: train 24 cases [12, 12], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1869.12it/s]
+18:14:09 trainable parameters 1,204,226; batch 16; steps 100 (2 per epoch); validation every 25
+18:15:45 step 50/100 loss 0.002 test AUC 0.838 balanced accuracy 0.747 96s
+18:17:21 step 100/100 loss 0.000 test AUC 0.841 balanced accuracy 0.754 191s
+18:17:21 done (fixed steps)
+r1 DONE

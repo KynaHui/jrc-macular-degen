@@ -25,6 +25,8 @@ OCTA-500 disease labels: `Text labels.xlsx` inside `OCTA_3mm_part3.zip` from IEE
 | `scripts/run_stage3_retfound.sh` | Stage 3: RETFound features and few-label tests |
 | `scripts/vessel_measures.py` | Stage 3: vessel measurements on OCTA-500 (run with `../vessel_segmentation/.venv/bin/python -I`) |
 | `scripts/run_octa500.sh` | Stage 3: OCTA-500 3 mm, normal against disease (index, features, few-label tests with 300 label shuffles as control) |
+| `scripts/run_octa500_layers.sh` | OCTA-500 3 mm: the three depth layers alone and joined (`scripts/join_slabs.py`) |
+| `scripts/run_small_set.sh r1\|r2\|r3` | Procedure for a small labeled set on MARIO: LoRA with fixed steps; simulated small sets with cross-validation by patient (`scripts/small_set.py`, which also has the `eval` mode for the lab data) |
 | `scripts/summarize.py` | Rebuilds `results/summary.csv`, `figures/` and `experiment_log.md` from the result files |
 
 Not in git: `features/` (rebuilt by `extract_features.py`, 1.7 GB), `third_party/`, model weights, and the invalid MIRAGE results of stage 1 (`results/invalid_*`, kept on disk).

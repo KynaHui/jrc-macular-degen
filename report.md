@@ -268,7 +268,79 @@ Controls (300 shuffles): 0.491 to 0.505.
 - With 12 diseased test eyes, mostly DR, this test is weak. The 6 mm eyes (more AMD and CNV) are the better test of the outer layer.
 - For the lab data: keep encoding each layer separately and joining them. It is never worse here, and it costs only more features.
 
-## 11. Next steps
+## 11. Procedure for a small labeled set (run 2026-11-29)
+
+### 11.1 Why
+
+The lab set has about 50 images. It cannot give a validation set. Stages 1 and 2 used 1,000 or more labeled validation cases to choose settings: the strength C of the logistic regression and the LoRA checkpoint. So for the lab data every setting must be fixed in advance, and the score must come from cross-validation by patient. This section fixes the settings and measures the procedure on MARIO two-class, at the lab's size.
+
+### 11.2 Settings, fixed before the runs
+
+| Setting | Value | Reason (saved validation results of stages 1 and 2) |
+|---|---|---|
+| Logistic regression strength C | 10 | Chosen at every k from 12 to 100 for MIRAGE on MARIO. From C = 1 to C = 100 the validation AUC differs by 0.01 or less at k = 12 and 25. |
+| LoRA training length | 50 steps, batch 16, no checkpoint choice | Mean validation AUC of the 15 saved few-label runs, by step: highest at 25 to 50 steps for k = 25, flat for k = 12, near the highest at step 50 for k = 100. |
+
+### 11.3 LoRA without a validation set (R1)
+
+`train_pair.py --fixed-steps 50,100`, the same 10 draws as stage 2 (k = 12 and 25, seeds 0 to 4), tested on all 7,839 test pairs. Mean test AUC:
+
+| k | LoRA, 50 fixed steps | LoRA, 100 fixed steps | LoRA, checkpoint chosen on validation (stage 2) | Fixed features + logistic regression (same draws) |
+|---|---|---|---|---|
+| 12 | 0.846 | 0.846 | 0.849 | 0.821 |
+| 25 | **0.861** | 0.857 | 0.863 | 0.837 |
+
+- Without a validation set, LoRA loses at most 0.003 AUC.
+- At 50 steps LoRA is higher than logistic regression on all 10 draws (by 0.006 to 0.055).
+- **Decision rule fixed in the plan:** LoRA stays the recommended method for OCT pairs if, at 50 fixed steps, its mean test AUC is higher than logistic regression at k = 12 and at k = 25. Both hold, so **LoRA stays**.
+
+### 11.4 How close is a cross-validated score to the true score? (R2, logistic regression)
+
+`scripts/small_set.py sim`. One draw: 15 random MARIO pool patients, then k pairs per class from them (at most one pair per eye and visit pair). On average, 11 (k = 12) or 14 (k = 25) of the 15 patients give a pair. For each draw:
+
+- **cross-validated AUC:** each patient is left out once; logistic regression is trained on the other patients (C = 10, features standardized with the training cases of the fold) and predicts the left-out cases; the AUC is taken over all left-out predictions; 95% interval by bootstrap over patients;
+- **reference AUC:** the same model trained on the whole draw and tested on the 7,839 MARIO test pairs. This is the true score of the model trained on that small set.
+
+| | k = 12 (24 pairs) | k = 25 (50 pairs) |
+|---|---|---|
+| Draws | 200 | 200 |
+| Mean reference AUC | 0.782 | 0.814 |
+| Mean cross-validated AUC | 0.711 | 0.771 |
+| Cross-validated minus reference: mean (95% of draws) | −0.071 (−0.36 to +0.14) | −0.042 (−0.18 to +0.09) |
+| Mean width of the 95% interval | 0.40 | 0.26 |
+| Draws whose interval contains the reference AUC | 85% | 88% |
+| Draws whose interval lies above 0.5 | 53% | 93% |
+| Control, shuffled labels (200 draws): mean cross-validated AUC | 0.464 | 0.478 |
+| Control: draws whose interval lies above 0.5 | 6.5% | 5.0% |
+
+- **The cross-validated score is too low on average** (by 0.07 at 24 pairs and 0.04 at 50 pairs). Two reasons: each fold trains on fewer patients than the final model, and leave-one-out with pooled predictions is known to push the AUC down (the control is 0.46 to 0.48, not 0.50).
+- **A single score varies widely.** With 50 pairs, 95% of draws land within −0.18 to +0.09 of the true score. With 24 pairs the range is −0.36 to +0.14.
+- **With 50 pairs, the procedure detects a real signal in 93% of draws** (interval above 0.5), and gives a false signal on shuffled labels in 5%. With 24 pairs it detects the signal in only 53% of draws.
+- The intervals contain the true score in 85 to 88% of draws, not 95%. They are slightly too narrow.
+
+### 11.5 The same with LoRA (R3)
+
+`small_set.py sim --method lora`, the first 5 draws of 11.4 for each size (the same patients and pairs). Each fold trains LoRA for 50 steps. About 7.5 minutes per draw.
+
+| | k = 12, LoRA | k = 12, logistic regression (same 5 draws) | k = 25, LoRA | k = 25, logistic regression (same 5 draws) |
+|---|---|---|---|---|
+| Mean reference AUC | **0.829** | 0.787 | **0.826** | 0.808 |
+| Mean cross-validated AUC | 0.833 | 0.771 | 0.767 | 0.732 |
+| Cross-validated minus reference, range over the 5 draws | −0.13 to +0.17 | | −0.14 to +0.07 | |
+| Draws whose interval lies above 0.5 | 5 of 5 | | 5 of 5 | |
+
+- **LoRA is better than logistic regression on these small sets too.** Its reference AUC is higher on 9 of the 10 draws, by up to 0.08 (the tenth: 0.810 against 0.811). This agrees with 11.3.
+- The cross-validated score of LoRA varies from draw to draw as much as that of logistic regression. Five draws per size are too few to measure its bias.
+- **One draw scored 1.000 with both methods** (k = 12, draw 3). Its true scores are 0.830 (LoRA) and 0.805 (logistic regression). With logistic regression, 3 of 200 draws at k = 12 reached 0.95 or more, and none with shuffled labels. So an easy small set can give a near-perfect score by chance. A perfect score on the lab data should not be trusted on its own.
+
+### 11.6 Procedure for the lab data
+
+1. Fix every setting before the lab data is opened: MIRAGE-Large with LoRA, 50 training steps, batch 16, input [before, after, after − before]; for comparison, fixed MIRAGE features with logistic regression, C = 10.
+2. Score by leave-one-patient-out cross-validation: `small_set.py eval --method lora --cases <lab file>.csv` (columns `case_id, patient, y, img_a, img_b`). Report the AUC with its bootstrap interval over patients.
+3. Read the result with the numbers of 11.4 and 11.5: on average the score is 0.04 to 0.07 below the true value, a single score can be off by 0.2 or more in either direction, and with about 25 pairs a real signal is missed in about half of the cases.
+4. Add the shuffled-label test once the design of the lab data is known.
+
+## 12. Next steps
 
 - OCTA-500 6 mm labels (more AMD and CNV eyes): needs the 6 mm part of the download that holds the label spreadsheet.
 - For the lab data: MIRAGE with LoRA as the first model for OCT; a way to choose the checkpoint without a large validation set (cross-validation or a fixed number of steps); for OCTA, DINOv3 or DINOv2.

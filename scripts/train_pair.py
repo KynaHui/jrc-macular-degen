@@ -16,6 +16,8 @@ fewshot.draw(pool, k, seed), so seed s gives the same cases as stage 1 draw s. k
 Loss: cross-entropy with balanced class weights. Augmentation: horizontal flip and rotation up to 10 degrees,
 the same for both scans of a pair (the pair is registered).
 The checkpoint with the best AUC on a fixed set of 1,000 validation cases is kept, then evaluated on all test cases.
+--fixed-steps 50,100 (lora_mirage): no validation set and no checkpoint choice; the network is tested on all test
+cases at each listed step. Rows: results/trained/lora_mirage_fix<step>__k<k>__s<seed>.csv (model lora_mirage_fix<step>).
 Writes results/trained/<tag>/{log.txt, val.csv, test_pred.csv, result.json} and results/trained/<tag>.csv
 (same columns as results/fewshot/*.csv). Exit code 3: time rule (estimated time over --max-hours after epoch 1).
 """
@@ -127,8 +129,11 @@ def main():
     ap.add_argument("--max-hours", type=float, default=12.0)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--ckpt", action="store_true", help="gradient checkpointing (used after an out-of-memory error)")
+    ap.add_argument("--fixed-steps", default="", help="e.g. 50,100: no validation set; test at these steps (lora_mirage only)")
     a = ap.parse_args()
-    tag = f"{a.arch}__k{a.k}__s{a.seed}" + (f"__px{a.size}" if a.size != 512 else "") + (f"__every{a.every}" if a.every > 1 else "")
+    fixed = sorted(int(s) for s in a.fixed_steps.split(",")) if a.fixed_steps else []
+    assert not fixed or a.arch == "lora_mirage", "--fixed-steps is for lora_mirage only"
+    tag = f"{a.arch}{'_fixed' if fixed else ''}__k{a.k}__s{a.seed}" + (f"__px{a.size}" if a.size != 512 else "") + (f"__every{a.every}" if a.every > 1 else "")
     out = os.path.join(ROOT, "results", "trained", tag)
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -176,6 +181,8 @@ def main():
         total = 60 * steps_per_epoch
         eval_every = steps_per_epoch if a.k == "all" else 5 * steps_per_epoch
         sched = torch.optim.lr_scheduler.StepLR(opt, step_size=20 * steps_per_epoch, gamma=0.5)
+    if fixed:
+        total = max(fixed)
     ntrain = sum(p.numel() for p in net.parameters() if p.requires_grad)
     say(f"trainable parameters {ntrain:,}; batch {bs}; steps {total} ({steps_per_epoch} per epoch); validation every {eval_every}")
 
@@ -199,6 +206,22 @@ def main():
             if sched:
                 sched.step()
             step += 1
+            if fixed:
+                # no validation set and no checkpoint choice (procedure for a small labeled set)
+                if step in fixed:
+                    P = predict(net, dl_te)
+                    r = metrics(test.y.values, P)
+                    pd.DataFrame({"case_id": test.case_id.values, "y": test.y.values, "p1": P[:, 1]}).to_csv(
+                        os.path.join(out, f"test_pred_step{step}.csv"), index=False)
+                    pd.DataFrame([{"dataset": "mario", "task": "two", "model": f"lora_mirage_fix{step}", "method": "finetune",
+                                   "n_classes": ncls, "phase": "test", "k": a.k, "seed": a.seed, "C": None,
+                                   "relaxed_groups": relaxed if a.k != "all" else None, "n_train": len(tr), **r}]
+                                 ).to_csv(os.path.join(ROOT, "results", "trained", f"lora_mirage_fix{step}__k{a.k}__s{a.seed}.csv"), index=False)
+                    say(f"step {step}/{total} loss {float(loss):.3f} test AUC {r['auc']:.3f} balanced accuracy {r['bacc']:.3f} "
+                        f"{time.time() - t0:.0f}s")
+                if step >= total:
+                    break
+                continue
             if step % eval_every == 0 or step == total:
                 P = predict(net, dl_v)
                 r = metrics(vsub.y.values, P)
@@ -218,6 +241,9 @@ def main():
                         sys.exit(3)
             if step >= total:
                 break
+    if fixed:
+        say("done (fixed steps)")
+        return
     sd = torch.load(ck)
     net.load_state_dict(sd, strict=False)
     P = predict(net, dl_te)
