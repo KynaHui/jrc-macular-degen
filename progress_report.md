@@ -20,7 +20,8 @@ Detailed results: `report.md`. All tables: `experiment_log.md`. Research plan: `
 | Stage 1 | 2026-11-27 | Six pretrained models with fixed weights; few-label tests with 1 to 100 labeled cases per class, 100 random draws each. |
 | Stage 2 | 2026-11-27 to 28 | Self-training, a local change feature, LoRA fine-tuning of MIRAGE, and a rebuild of the lab's 2026 network (two EfficientNet-B5). About 20 GPU hours. |
 | Stage 3 | 2026-11-28 | RETFound (after Hugging Face access) and vessel measurements on OCTA-500. |
-| Git | 2026-11-28 | Repository in the project folder; 3 commits. |
+| Git | 2026-11-28 | Repository in the project folder. |
+| OCTA-500 | 2026-11-29 | Disease labels of the 3 mm eyes; normal against disease with six models and the vessel measurements. |
 
 ## 3. Data
 
@@ -28,7 +29,7 @@ Detailed results: `report.md`. All tables: `experiment_log.md`. Research plan: `
 |---|---|---|---|
 | MARIO task 1 | OCT B-scan pairs from two visits of one eye | 29,847 pairs, 136 patients; labels reduced / stable / worsened | Closest public task to the lab task. Split by patient into pool (68), validation (34) and test (34). |
 | DRAC 2022 | OCTA, wide field | 611 images; diabetic retinopathy grade | OCTA model choice. No pairs; split by image. |
-| OCTA-500 | OCTA en-face, 3 mm and 6 mm | 500 images | Vessel measurements. Disease labels not yet downloaded. |
+| OCTA-500 | OCTA en-face, 3 mm and 6 mm | 500 images; disease labels for the 200 eyes of 3 mm (160 normal, 29 DR, 6 AMD, 5 CNV) | Vessel measurements (all 500). Normal against disease (3 mm). 6 mm labels not yet downloaded. |
 
 Tasks: `two` (MARIO: reduced against stable or worsened; DRAC: no retinopathy against any) and `three` (all three classes).
 
@@ -79,6 +80,24 @@ All numbers are mean test AUC (1.0 = perfect, 0.5 = chance). "k" is the number o
 
 The vessel network (from the vessel segmentation project) finds large vessels, not capillaries. These values are a reference for the lab data.
 
+### 4.4 Normal against disease on OCTA-500, 3 mm (2026-11-29)
+
+Mean test AUC. k = 12 is the largest possible (20 diseased eyes in the pool). The test set has 60 eyes, 12 of them diseased.
+
+| Features | k = 12 | All labels |
+|---|---|---|
+| **DINOv3 ViT-L (satellite images)** | **0.912** | 0.922 |
+| BiomedCLIP | 0.884 | 0.911 |
+| DINOv3 ViT-L (natural images) | 0.867 | **0.944** |
+| RETFound-DINOv2 | 0.849 | 0.859 |
+| DINOv2 ViT-L | 0.848 | 0.899 |
+| EfficientNet-B5 (ImageNet) | 0.762 | 0.826 |
+| Vessel measurements (4 numbers) | 0.644 | 0.670 |
+
+- DINOv3 is again among the best on OCTA. The ranges of the top five models overlap, so the order is not certain.
+- The four vessel measurements alone are weak (0.67).
+- Controls with shuffled labels: 0.49 to 0.51 (300 shuffles; 10 shuffles were too noisy on 60 test eyes).
+
 ## 5. Recommendation for the lab data
 
 1. **OCT pairs:** MIRAGE-Large with LoRA. The input is the before and after features and their difference, followed by a linear layer.
@@ -103,6 +122,7 @@ The vessel network (from the vessel segmentation project) finds large vessels, n
 - **MARIO labels are not response labels.** They describe the change in disease activity on OCT between two visits. This is related to the response to injections but not the same.
 - **No public OCTA pair dataset exists.** So the OCTA model choice comes from single images (DRAC), not from pairs.
 - **DRAC is split by image, not by patient.** Its numbers may be slightly too high.
+- **OCTA-500 3 mm has only 12 diseased test eyes,** most with DR. Only 11 of its eyes have AMD or CNV.
 - **The trained-network results use 5 draws**, against 100 for fixed features, so they are less certain.
 - **Only the two-class task was used for the trained networks.**
 
@@ -110,7 +130,7 @@ The vessel network (from the vessel segmentation project) finds large vessels, n
 
 | Item | Who | Then |
 |---|---|---|
-| OCTA-500 disease labels (IEEE DataPort, free account) | You | Normal against disease on OCTA-500, with DINO features and with the vessel measurements |
+| OCTA-500 6 mm disease labels (the 6 mm part of the download that holds `Text labels.xlsx`) | You | AMD or CNV against normal on more eyes (3 mm is done) |
 | Definition of "responder" | Dr. Ali | Final task definition (two classes or three) |
 | What the 50 images are (pairs or single images; OCT, OCTA or both) | Bo, Dr. Ali | Training setup for the lab data |
 | Whether the 1,033 pairs of the 2026 paper can be used | Bo, Dr. Ali | Much more training data, if yes |

@@ -125,6 +125,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--method", required=True, choices=["logreg", "ncm", "self"])
     ap.add_argument("--jobs", type=int, default=10)
+    ap.add_argument("--shuffles", type=int, default=10, help="number of label shuffles for the control")
     a = ap.parse_args()
     cases, X = load(a.dataset, a.task, a.model)
     pool, val, test = (cases[cases.split == s] for s in ("pool", "val", "test"))
@@ -157,9 +158,9 @@ def main():
         C = max(res, key=res.get)
         r = metrics(test.y.values, scores("logreg", Xp, ytr, Xt, C))
         rows.append({"phase": "test", "k": "all", "seed": -1, "C": C, "n_train": len(pool), **r})
-        # control: 10 shuffles of the pool labels
+        # control: shuffles of the pool labels (10 by default; small test sets need more)
         sh = Parallel(n_jobs=a.jobs)(delayed(lambda s: metrics(test.y.values, scores(
-            "logreg", Xp, np.random.default_rng(s).permutation(ytr), Xt, C)))(s) for s in range(10))
+            "logreg", Xp, np.random.default_rng(s).permutation(ytr), Xt, C)))(s) for s in range(a.shuffles))
         rows += [{"phase": "test", "k": "shuffled", "seed": s, "C": C, "n_train": len(pool), **m} for s, m in enumerate(sh)]
         r2 = {"auc": float(np.mean([m["auc"] for m in sh]))}
         print(f"all labels: C={C} AUC {r['auc']:.3f} F1 {r['f1']:.3f}; shuffled AUC {r2['auc']:.3f}", flush=True)

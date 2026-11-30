@@ -222,7 +222,31 @@ Mean test AUC, logistic regression:
 - The 3 mm maps have 28% more vessel area than the labels (6 mm: 2% less). Compare vessel area only between images measured with the same network and the same field size.
 - These numbers are a reference for the lab data. A comparison of normal and disease eyes needs the OCTA-500 disease labels (next step).
 
+### 10.3 OCTA-500 3 mm: normal against disease (run 2026-11-29)
+
+**Data.** `Text labels.xlsx` from `OCTA_3mm_part3.zip` (IEEE DataPort). It covers the 200 eyes of the 3 mm field (IDs 10301 to 10500): 160 normal, 29 DR (diabetic retinopathy), 6 AMD, 5 CNV. The 6 mm labels are in another part of the download and are not used yet. Images: the 3 mm en-face images of the vessel project. Task: normal (0) against any disease (1). One eye per ID and no patient number, so the split is by eye: per class, seed 0, 100 pool, 40 validation, 60 test eyes. The pool has 20 diseased eyes, so the largest k is 12. The test set has 12 diseased eyes, so the ranges are wide.
+
+**Method.** As in stage 1: fixed weights, logistic regression, 100 draws per k. The control uses 300 label shuffles (`fewshot.py --shuffles 300`). With 10 shuffles, as for the other datasets, the controls were 0.51 to 0.61: one shuffle has a standard deviation of 0.12 to 0.21 AUC on this test set, so a mean of 10 is too noisy.
+
+Mean test AUC, logistic regression (`scripts/run_octa500.sh`):
+
+| Features | k = 5 | k = 12 | All labels | Control (300 shuffles) |
+|---|---|---|---|---|
+| DINOv3 ViT-L (satellite images) | 0.876 | **0.912** | 0.922 | 0.505 |
+| BiomedCLIP | 0.848 | 0.884 | 0.911 | 0.498 |
+| DINOv3 ViT-L (natural images) | 0.798 | 0.867 | **0.944** | 0.496 |
+| RETFound-DINOv2 (color photo weights) | 0.833 | 0.849 | 0.859 | 0.507 |
+| DINOv2 ViT-L | 0.801 | 0.848 | 0.899 | 0.502 |
+| EfficientNet-B5 (ImageNet) | 0.714 | 0.762 | 0.826 | 0.504 |
+| Vessel measurements (4 numbers) | 0.579 | 0.644 | 0.670 | 0.489 |
+
+Plot: `figures/octa500_two_auc_vs_k.png`. Ranges over the draws are in `experiment_log.md`.
+
+- **The model order agrees with DRAC only roughly.** DINOv3 with satellite weights is again among the best. BiomedCLIP is second here and fourth on DRAC. DINOv2 is fifth here and first on DRAC at k = 25. The 95% ranges at k = 12 overlap for the top five models (for example 0.86 to 0.95 for DINOv3 satellite and 0.79 to 0.89 for DINOv2).
+- **The four vessel measurements alone separate normal from disease weakly** (0.67 with all labels). The image features from the pretrained models are much better on this task.
+- Most diseased eyes here are DR (29 of 40). Only 11 are AMD or CNV, too few for a separate AMD test. The 6 mm field has more AMD and CNV eyes.
+
 ## 11. Next steps
 
-- OCTA-500 disease labels: needs your IEEE DataPort download of the OCTA-500 label file. Then: normal against disease on OCTA-500 with DINOv2 / DINOv3 features and with the vessel measurements.
+- OCTA-500 6 mm labels (more AMD and CNV eyes): needs the 6 mm part of the download that holds the label spreadsheet.
 - For the lab data: MIRAGE with LoRA as the first model for OCT; a way to choose the checkpoint without a large validation set (cross-validation or a fixed number of steps); for OCTA, DINOv3 or DINOv2.

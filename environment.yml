@@ -16,6 +16,7 @@ dependencies:
       - scikit-learn
       - scikit-image
       - pandas
+      - openpyxl   # reads the OCTA-500 label spreadsheet
       - numpy
       - scipy
       - matplotlib

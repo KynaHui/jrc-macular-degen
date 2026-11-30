@@ -14,6 +14,8 @@ bash scripts/get_data.sh                     # MARIO and DRAC from Zenodo into .
 
 RETFound (stage 3) needs a Hugging Face login with access to the `YukunZhou/RETFound_*` models.
 
+OCTA-500 disease labels: `Text labels.xlsx` inside `OCTA_3mm_part3.zip` from IEEE DataPort (free account). The zip is password-protected; the password comes from the dataset authors and is not stored in this repository. Only the spreadsheet is needed: `7z e -p<password> -o../data/OCTA500_labels/text_labels OCTA_3mm_part3.zip "OCTA_3mm/Text labels.xlsx"`. It covers the 200 eyes of the 3 mm field.
+
 ## Runs
 
 | Script | Content |
@@ -22,6 +24,7 @@ RETFound (stage 3) needs a Hugging Face login with access to the `YukunZhou/RETF
 | `scripts/run_queue.py`, `scripts/run_stage2_cpu.sh` | Stage 2: local change features, LoRA, lab network; self-training |
 | `scripts/run_stage3_retfound.sh` | Stage 3: RETFound features and few-label tests |
 | `scripts/vessel_measures.py` | Stage 3: vessel measurements on OCTA-500 (run with `../vessel_segmentation/.venv/bin/python -I`) |
+| `scripts/run_octa500.sh` | Stage 3: OCTA-500 3 mm, normal against disease (index, features, few-label tests with 300 label shuffles as control) |
 | `scripts/summarize.py` | Rebuilds `results/summary.csv`, `figures/` and `experiment_log.md` from the result files |
 
 Not in git: `features/` (rebuilt by `extract_features.py`, 1.7 GB), `third_party/`, model weights, and the invalid MIRAGE results of stage 1 (`results/invalid_*`, kept on disk).

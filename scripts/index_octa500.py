@@ -1,0 +1,57 @@
+"""Index of OCTA-500, 3 mm field (normal against disease from the en-face OCTA image).
+
+Writes index/octa500_cases.csv, index/octa500_images.txt and features/octa500/vessel.npy (+ .json).
+Labels: "Text labels.xlsx" from OCTA_3mm_part3.zip on IEEE DataPort (password-protected zip; only this file was
+extracted, into data/OCTA500_labels/text_labels/). It covers the 200 eyes of the 3 mm field (IDs 10301-10500):
+NORMAL 160, DR 29, AMD 6, CNV 5. The 6 mm labels are in another part of the download and are not used yet.
+Images: the 3 mm en-face images in ../vessel_segmentation/data/OCTA500_3M/images/*/<ID>.bmp.
+Task two: 0 normal, 1 any disease (DR, AMD, CNV). Task three is not defined (only 11 AMD + CNV eyes).
+One eye per ID; the spreadsheet has no patient number, so the split is by eye (assumed one eye per person).
+Split per class with seed 0: 50% pool, 20% validation, 30% test (as for DRAC).
+Feature "vessel": vessel_area, vessel_length, length_density, fractal_dim from results/vessel/octa500_measures.csv.
+"""
+import glob
+import json
+import os
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VS = os.path.join(os.path.dirname(ROOT), "vessel_segmentation")
+XLSX = "/home/hoilam/eye/data/OCTA500_labels/text_labels/Text labels.xlsx"
+VESSEL = ["vessel_area", "vessel_length", "length_density", "fractal_dim"]
+
+lab = pd.read_excel(XLSX)
+assert len(lab) == 200 and lab.ID.is_unique and lab.ID.between(10301, 10500).all()
+img = {int(os.path.splitext(os.path.basename(p))[0]): p for p in glob.glob(os.path.join(VS, "data", "OCTA500_3M", "images", "*", "*.bmp"))}
+assert set(img) == set(lab.ID), "images and labels do not match"
+lab["img_a"] = lab.ID.map(img)
+lab["label_two"] = (lab.Disease != "NORMAL").astype(int)
+rng = np.random.default_rng(0)
+lab["split"] = ""
+for c, sub in lab.groupby("label_two"):
+    idx = sub.index[rng.permutation(len(sub))]
+    n_pool, n_val = round(0.5 * len(idx)), round(0.2 * len(idx))
+    lab.loc[idx[:n_pool], "split"] = "pool"
+    lab.loc[idx[n_pool:n_pool + n_val], "split"] = "val"
+    lab.loc[idx[n_pool + n_val:], "split"] = "test"
+lab["case_id"] = lab.ID
+lab["patient"] = lab.ID
+lab["group"] = lab.ID
+lab["label_three"] = np.nan
+lab["disease"] = lab.Disease
+os.makedirs(os.path.join(ROOT, "index"), exist_ok=True)
+lab[["case_id", "patient", "group", "split", "label_two", "label_three", "disease", "img_a"]].to_csv(
+    os.path.join(ROOT, "index", "octa500_cases.csv"), index=False)
+open(os.path.join(ROOT, "index", "octa500_images.txt"), "w").write("\n".join(lab.img_a) + "\n")
+
+vm = pd.read_csv(os.path.join(ROOT, "results", "vessel", "octa500_measures.csv"))
+vm = vm[vm.dataset == "OCTA500_3M"].set_index("id")
+F = vm.loc[lab.ID, VESSEL].values.astype(np.float32)
+assert np.isfinite(F).all()
+os.makedirs(os.path.join(ROOT, "features", "octa500"), exist_ok=True)
+np.save(os.path.join(ROOT, "features", "octa500", "vessel.npy"), F)
+json.dump({"model": "vessel", "loader": "results/vessel/octa500_measures.csv", "columns": VESSEL, "n_images": len(F),
+           "dim": F.shape[1], "seconds": 0}, open(os.path.join(ROOT, "features", "octa500", "vessel.json"), "w"), indent=1)
+print(pd.crosstab(lab.split, lab.Disease, margins=True))
