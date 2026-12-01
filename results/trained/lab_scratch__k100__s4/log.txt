@@ -1,0 +1,15 @@
+21:03:08 lab_scratch__k100__s4: train 200 cases [100, 100], val subset 1000, test 7839, size 512, every 1
+21:03:09 trainable parameters 58,780,258; batch 8; steps 1500 (25 per epoch); validation every 125
+21:04:05 step 125/1500 epoch 5.00 loss 0.731 val AUC 0.526 (best 0.526) 56s
+21:04:57 step 250/1500 epoch 10.00 loss 0.717 val AUC 0.529 (best 0.529) 108s
+21:05:48 step 375/1500 epoch 15.00 loss 0.706 val AUC 0.545 (best 0.545) 159s
+21:06:40 step 500/1500 epoch 20.00 loss 0.813 val AUC 0.576 (best 0.576) 211s
+21:07:31 step 625/1500 epoch 25.00 loss 0.620 val AUC 0.560 (best 0.576) 262s
+21:08:23 step 750/1500 epoch 30.00 loss 0.666 val AUC 0.594 (best 0.594) 314s
+21:09:14 step 875/1500 epoch 35.00 loss 0.628 val AUC 0.639 (best 0.639) 365s
+21:10:05 step 1000/1500 epoch 40.00 loss 0.406 val AUC 0.641 (best 0.641) 416s
+21:10:56 step 1125/1500 epoch 45.00 loss 0.204 val AUC 0.654 (best 0.654) 467s
+21:11:49 step 1250/1500 epoch 50.00 loss 0.380 val AUC 0.669 (best 0.669) 519s
+21:12:40 step 1375/1500 epoch 55.00 loss 0.141 val AUC 0.674 (best 0.674) 571s
+21:13:33 step 1500/1500 epoch 60.00 loss 0.356 val AUC 0.667 (best 0.674) 623s
+21:15:34 done: test AUC 0.739, balanced accuracy 0.669, macro-F1 0.626

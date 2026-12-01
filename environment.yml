@@ -1,0 +1,28 @@
+name: amd
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - p7zip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1
+      - torchvision==0.20.1
+      - timm==1.0.31
+      - open_clip_torch
+      - transformers==4.49.0   # newer versions need torch 2.6
+      - peft==0.14.0
+      - scikit-learn
+      - scikit-image
+      - pandas
+      - openpyxl   # reads the OCTA-500 label spreadsheet
+      - numpy
+      - scipy
+      - matplotlib
+      - pillow
+      - opencv-python-headless
+      - einops
+      - safetensors
+      - huggingface_hub
+      - tqdm

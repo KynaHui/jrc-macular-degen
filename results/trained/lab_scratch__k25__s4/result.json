@@ -1,0 +1,15 @@
+{
+ "tag": "lab_scratch__k25__s4",
+ "arch": "lab_scratch",
+ "k": "25",
+ "seed": 4,
+ "size": 512,
+ "every": 1,
+ "n_train": 50,
+ "best_step": 420,
+ "val_auc": 0.5575348305027708,
+ "test_auc": 0.5148760740632999,
+ "test_bacc": 0.5232639290088508,
+ "test_f1": 0.41559370943281393,
+ "minutes": 5.8
+}

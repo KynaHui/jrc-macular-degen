@@ -1,0 +1,14 @@
+# Large or rebuildable files
+features/
+results/invalid_mirage_fp16/
+results/invalid_mirage_not_loaded/
+*.pt
+*.pth
+*.npy
+# Cloned code with its own git history (source in README.md)
+third_party/
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results/vessel/maps/

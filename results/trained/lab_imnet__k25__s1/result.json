@@ -1,0 +1,15 @@
+{
+ "tag": "lab_imnet__k25__s1",
+ "arch": "lab_imnet",
+ "k": "25",
+ "seed": 1,
+ "size": 512,
+ "every": 1,
+ "n_train": 50,
+ "best_step": 350,
+ "val_auc": 0.7674376864918224,
+ "test_auc": 0.7373379814338787,
+ "test_bacc": 0.6677763338367492,
+ "test_f1": 0.5783955431460642,
+ "minutes": 7.0
+}

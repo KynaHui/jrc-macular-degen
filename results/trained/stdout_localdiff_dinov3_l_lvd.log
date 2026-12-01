@@ -1,0 +1,11 @@
+dinov3_l_lvd batch 0/1866  2s
+dinov3_l_lvd batch 200/1866  116s
+dinov3_l_lvd batch 400/1866  231s
+dinov3_l_lvd batch 600/1866  345s
+dinov3_l_lvd batch 800/1866  460s
+dinov3_l_lvd batch 1000/1866  575s
+dinov3_l_lvd batch 1200/1866  690s
+dinov3_l_lvd batch 1400/1866  805s
+dinov3_l_lvd batch 1600/1866  918s
+dinov3_l_lvd batch 1800/1866  1031s
+saved /home/hoilam/eye/amd_response/features/mario/dinov3_l_lvd__localdiff.npy (29847, 1024) 1067s

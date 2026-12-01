@@ -1,0 +1,19 @@
+19:30:08 lora_mirage__kall__s0: train 13201 cases [11044, 2157], val subset 1000, test 7839, size 512, every 1
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1864.34it/s]
+19:30:12 trainable parameters 1,204,226; batch 16; steps 2478 (826 per epoch); validation every 250
+19:31:43 step 250/2478 epoch 0.30 loss 0.279 val AUC 0.909 (best 0.909) 90s
+19:33:11 step 500/2478 epoch 0.61 loss 0.213 val AUC 0.917 (best 0.917) 178s
+19:34:39 step 750/2478 epoch 0.91 loss 0.297 val AUC 0.927 (best 0.927) 267s
+19:36:08 step 1000/2478 epoch 1.21 loss 0.034 val AUC 0.930 (best 0.930) 355s
+19:37:36 step 1250/2478 epoch 1.51 loss 0.220 val AUC 0.931 (best 0.931) 443s
+19:39:04 step 1500/2478 epoch 1.82 loss 0.105 val AUC 0.940 (best 0.940) 531s
+19:40:32 step 1750/2478 epoch 2.12 loss 0.097 val AUC 0.939 (best 0.940) 620s
+19:42:00 step 2000/2478 epoch 2.42 loss 0.167 val AUC 0.934 (best 0.940) 708s
+19:43:29 step 2250/2478 epoch 2.72 loss 1.051 val AUC 0.937 (best 0.940) 796s
+19:44:50 step 2478/2478 epoch 3.00 loss 0.074 val AUC 0.940 (best 0.940) 878s
+/home/hoilam/eye/amd_response/scripts/train_pair.py:221: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(ck)
+19:45:59 done: test AUC 0.961, balanced accuracy 0.877, macro-F1 0.874

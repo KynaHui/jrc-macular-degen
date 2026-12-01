@@ -1,0 +1,15 @@
+Creating MIRAGE model for inputs ['bscan', 'slo']
+Image size: (512, 512), Patch size: (32, 32)
+Image size: (512, 512), Patch size: (32, 32)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3787.18it/s]
+mirage_l batch 0/1866  2s
+mirage_l batch 200/1866  68s
+mirage_l batch 400/1866  135s
+mirage_l batch 600/1866  202s
+mirage_l batch 800/1866  269s
+mirage_l batch 1000/1866  335s
+mirage_l batch 1200/1866  402s
+mirage_l batch 1400/1866  469s
+mirage_l batch 1600/1866  535s
+mirage_l batch 1800/1866  602s
+saved /home/hoilam/eye/amd_response/features/mario/mirage_l__localdiff.npy (29847, 1024) 624s

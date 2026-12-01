@@ -1,0 +1,23 @@
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=10)]: Done  52 tasks      | elapsed:   35.0s
+[Parallel(n_jobs=10)]: Done 142 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=10)]: Done 200 out of 200 | elapsed:  2.1min finished
+sim__logreg__k12__p15: 200 draws, cv AUC 0.711, reference 0.782, one-class folds 0
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=10)]: Done   6 out of  20 | elapsed:    6.9s remaining:   16.2s
+[Parallel(n_jobs=10)]: Done  11 out of  20 | elapsed:   11.2s remaining:    9.1s
+[Parallel(n_jobs=10)]: Done  16 out of  20 | elapsed:   12.3s remaining:    3.1s
+[Parallel(n_jobs=10)]: Done  20 out of  20 | elapsed:   14.7s finished
+sim__logreg__k12__p15__shuffled: 20 draws, cv AUC 0.402, reference 0.532, one-class folds 0
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=10)]: Done  52 tasks      | elapsed:   41.7s
+[Parallel(n_jobs=10)]: Done 142 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=10)]: Done 200 out of 200 | elapsed:  2.5min finished
+sim__logreg__k25__p15: 200 draws, cv AUC 0.771, reference 0.814, one-class folds 0
+[Parallel(n_jobs=10)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=10)]: Done   6 out of  20 | elapsed:    9.6s remaining:   22.4s
+[Parallel(n_jobs=10)]: Done  11 out of  20 | elapsed:   14.9s remaining:   12.2s
+[Parallel(n_jobs=10)]: Done  16 out of  20 | elapsed:   17.3s remaining:    4.3s
+[Parallel(n_jobs=10)]: Done  20 out of  20 | elapsed:   19.2s finished
+sim__logreg__k25__p15__shuffled: 20 draws, cv AUC 0.505, reference 0.483, one-class folds 0
+r2 DONE

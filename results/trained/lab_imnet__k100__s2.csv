@@ -1,0 +1,2 @@
+dataset,task,model,method,n_classes,phase,k,seed,C,relaxed_groups,n_train,auc,bacc,f1
+mario,two,lab_imnet,finetune,2,test,100,2,,,200,0.8418858519304934,0.7736434619603856,0.67116111025817

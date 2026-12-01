@@ -1,0 +1,453 @@
+Disease  AMD  CNV  CSC  DR  NORMAL  OTHERS  RVO  All
+split                                               
+pool      22    6    7  18      46      48    5  152
+test      12    3    4  10      27      29    3   88
+val        9    2    3   7      18      19    2   60
+All       43   11   14  35      91      96   10  300
+dinov3_l_lvd batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m/dinov3_l_lvd.npy (300, 2048) 6s
+dinov3_l_sat batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m/dinov3_l_sat.npy (300, 2048) 6s
+dinov2_l batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m/dinov2_l.npy (300, 2048) 6s
+effb5_in1k batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m/effb5_in1k.npy (300, 2048) 2s
+biomedclip batch 0/10  0s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m/biomedclip.npy (300, 512) 1s
+retfound_dinov2 batch 0/10  0s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m/retfound_dinov2.npy (300, 2048) 1s
+octa500_6m two dinov3_l_lvd logreg k=1 C=0.01 test AUC 0.578
+octa500_6m two dinov3_l_lvd logreg k=5 C=0.01 test AUC 0.618
+octa500_6m two dinov3_l_lvd logreg k=12 C=1 test AUC 0.681
+octa500_6m two dinov3_l_lvd logreg k=25 C=1 test AUC 0.736
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.789 F1 0.661; shuffled AUC 0.501
+octa500_6m two dinov3_l_lvd ncm k=1 C=None test AUC 0.578
+octa500_6m two dinov3_l_lvd ncm k=5 C=None test AUC 0.618
+octa500_6m two dinov3_l_lvd ncm k=12 C=None test AUC 0.677
+octa500_6m two dinov3_l_lvd ncm k=25 C=None test AUC 0.730
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m two dinov3_l_sat logreg k=1 C=0.01 test AUC 0.584
+octa500_6m two dinov3_l_sat logreg k=5 C=10 test AUC 0.632
+octa500_6m two dinov3_l_sat logreg k=12 C=0.1 test AUC 0.680
+octa500_6m two dinov3_l_sat logreg k=25 C=1 test AUC 0.741
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.772 F1 0.692; shuffled AUC 0.502
+octa500_6m two dinov3_l_sat ncm k=1 C=None test AUC 0.584
+octa500_6m two dinov3_l_sat ncm k=5 C=None test AUC 0.628
+octa500_6m two dinov3_l_sat ncm k=12 C=None test AUC 0.672
+octa500_6m two dinov3_l_sat ncm k=25 C=None test AUC 0.722
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m two dinov2_l logreg k=1 C=0.01 test AUC 0.545
+octa500_6m two dinov2_l logreg k=5 C=100 test AUC 0.573
+octa500_6m two dinov2_l logreg k=12 C=100 test AUC 0.628
+octa500_6m two dinov2_l logreg k=25 C=10 test AUC 0.707
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.775 F1 0.640; shuffled AUC 0.499
+octa500_6m two dinov2_l ncm k=1 C=None test AUC 0.545
+octa500_6m two dinov2_l ncm k=5 C=None test AUC 0.573
+octa500_6m two dinov2_l ncm k=12 C=None test AUC 0.614
+octa500_6m two dinov2_l ncm k=25 C=None test AUC 0.668
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m two effb5_in1k logreg k=1 C=0.01 test AUC 0.559
+octa500_6m two effb5_in1k logreg k=5 C=100 test AUC 0.613
+octa500_6m two effb5_in1k logreg k=12 C=0.01 test AUC 0.697
+octa500_6m two effb5_in1k logreg k=25 C=1 test AUC 0.751
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.803 F1 0.676; shuffled AUC 0.493
+octa500_6m two effb5_in1k ncm k=1 C=None test AUC 0.559
+octa500_6m two effb5_in1k ncm k=5 C=None test AUC 0.619
+octa500_6m two effb5_in1k ncm k=12 C=None test AUC 0.694
+octa500_6m two effb5_in1k ncm k=25 C=None test AUC 0.761
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m two biomedclip logreg k=1 C=0.01 test AUC 0.559
+octa500_6m two biomedclip logreg k=5 C=1 test AUC 0.620
+octa500_6m two biomedclip logreg k=12 C=10 test AUC 0.670
+octa500_6m two biomedclip logreg k=25 C=1 test AUC 0.746
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.811 F1 0.696; shuffled AUC 0.502
+octa500_6m two biomedclip ncm k=1 C=None test AUC 0.559
+octa500_6m two biomedclip ncm k=5 C=None test AUC 0.618
+octa500_6m two biomedclip ncm k=12 C=None test AUC 0.677
+octa500_6m two biomedclip ncm k=25 C=None test AUC 0.730
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m two retfound_dinov2 logreg k=1 C=0.01 test AUC 0.555
+octa500_6m two retfound_dinov2 logreg k=5 C=0.01 test AUC 0.610
+octa500_6m two retfound_dinov2 logreg k=12 C=0.01 test AUC 0.662
+octa500_6m two retfound_dinov2 logreg k=25 C=0.01 test AUC 0.696
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.686 F1 0.602; shuffled AUC 0.506
+octa500_6m two retfound_dinov2 ncm k=1 C=None test AUC 0.555
+octa500_6m two retfound_dinov2 ncm k=5 C=None test AUC 0.605
+octa500_6m two retfound_dinov2 ncm k=12 C=None test AUC 0.650
+octa500_6m two retfound_dinov2 ncm k=25 C=None test AUC 0.685
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m two vessel logreg k=1 C=0.01 test AUC 0.507
+octa500_6m two vessel logreg k=5 C=0.01 test AUC 0.502
+octa500_6m two vessel logreg k=12 C=0.01 test AUC 0.507
+octa500_6m two vessel logreg k=25 C=0.01 test AUC 0.513
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.01 AUC 0.562 F1 0.526; shuffled AUC 0.498
+octa500_6m two vessel ncm k=1 C=None test AUC 0.507
+octa500_6m two vessel ncm k=5 C=None test AUC 0.499
+octa500_6m two vessel ncm k=12 C=None test AUC 0.508
+octa500_6m two vessel ncm k=25 C=None test AUC 0.517
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd dinov3_l_lvd logreg k=1 C=0.01 test AUC 0.547
+octa500_6m amd dinov3_l_lvd logreg k=5 C=0.01 test AUC 0.588
+octa500_6m amd dinov3_l_lvd logreg k=12 C=1 test AUC 0.637
+octa500_6m amd dinov3_l_lvd logreg k=25 C=1 test AUC 0.695
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.706 F1 0.630; shuffled AUC 0.508
+octa500_6m amd dinov3_l_lvd ncm k=1 C=None test AUC 0.547
+octa500_6m amd dinov3_l_lvd ncm k=5 C=None test AUC 0.588
+octa500_6m amd dinov3_l_lvd ncm k=12 C=None test AUC 0.633
+octa500_6m amd dinov3_l_lvd ncm k=25 C=None test AUC 0.700
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd dinov3_l_sat logreg k=1 C=0.01 test AUC 0.548
+octa500_6m amd dinov3_l_sat logreg k=5 C=10 test AUC 0.603
+octa500_6m amd dinov3_l_sat logreg k=12 C=1 test AUC 0.642
+octa500_6m amd dinov3_l_sat logreg k=25 C=0.1 test AUC 0.715
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.01 AUC 0.760 F1 0.719; shuffled AUC 0.504
+octa500_6m amd dinov3_l_sat ncm k=1 C=None test AUC 0.548
+octa500_6m amd dinov3_l_sat ncm k=5 C=None test AUC 0.596
+octa500_6m amd dinov3_l_sat ncm k=12 C=None test AUC 0.636
+octa500_6m amd dinov3_l_sat ncm k=25 C=None test AUC 0.713
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd dinov2_l logreg k=1 C=0.01 test AUC 0.532
+octa500_6m amd dinov2_l logreg k=5 C=1 test AUC 0.575
+octa500_6m amd dinov2_l logreg k=12 C=1 test AUC 0.626
+octa500_6m amd dinov2_l logreg k=25 C=10 test AUC 0.735
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.793 F1 0.592; shuffled AUC 0.503
+octa500_6m amd dinov2_l ncm k=1 C=None test AUC 0.532
+octa500_6m amd dinov2_l ncm k=5 C=None test AUC 0.571
+octa500_6m amd dinov2_l ncm k=12 C=None test AUC 0.613
+octa500_6m amd dinov2_l ncm k=25 C=None test AUC 0.658
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd effb5_in1k logreg k=1 C=0.01 test AUC 0.597
+octa500_6m amd effb5_in1k logreg k=5 C=0.01 test AUC 0.674
+octa500_6m amd effb5_in1k logreg k=12 C=0.1 test AUC 0.742
+octa500_6m amd effb5_in1k logreg k=25 C=100 test AUC 0.785
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.840 F1 0.687; shuffled AUC 0.503
+octa500_6m amd effb5_in1k ncm k=1 C=None test AUC 0.597
+octa500_6m amd effb5_in1k ncm k=5 C=None test AUC 0.669
+octa500_6m amd effb5_in1k ncm k=12 C=None test AUC 0.739
+octa500_6m amd effb5_in1k ncm k=25 C=None test AUC 0.771
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd biomedclip logreg k=1 C=0.01 test AUC 0.565
+octa500_6m amd biomedclip logreg k=5 C=0.01 test AUC 0.642
+octa500_6m amd biomedclip logreg k=12 C=1 test AUC 0.724
+octa500_6m amd biomedclip logreg k=25 C=10 test AUC 0.765
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.778 F1 0.732; shuffled AUC 0.501
+octa500_6m amd biomedclip ncm k=1 C=None test AUC 0.565
+octa500_6m amd biomedclip ncm k=5 C=None test AUC 0.644
+octa500_6m amd biomedclip ncm k=12 C=None test AUC 0.720
+octa500_6m amd biomedclip ncm k=25 C=None test AUC 0.784
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd retfound_dinov2 logreg k=1 C=0.01 test AUC 0.546
+octa500_6m amd retfound_dinov2 logreg k=5 C=0.01 test AUC 0.582
+octa500_6m amd retfound_dinov2 logreg k=12 C=0.01 test AUC 0.642
+octa500_6m amd retfound_dinov2 logreg k=25 C=0.1 test AUC 0.685
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.711 F1 0.626; shuffled AUC 0.498
+octa500_6m amd retfound_dinov2 ncm k=1 C=None test AUC 0.546
+octa500_6m amd retfound_dinov2 ncm k=5 C=None test AUC 0.577
+octa500_6m amd retfound_dinov2 ncm k=12 C=None test AUC 0.641
+octa500_6m amd retfound_dinov2 ncm k=25 C=None test AUC 0.691
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500_6m amd vessel logreg k=1 C=0.01 test AUC 0.516
+octa500_6m amd vessel logreg k=5 C=0.1 test AUC 0.588
+octa500_6m amd vessel logreg k=12 C=0.01 test AUC 0.631
+octa500_6m amd vessel logreg k=25 C=0.01 test AUC 0.700
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.01 AUC 0.714 F1 0.633; shuffled AUC 0.501
+octa500_6m amd vessel ncm k=1 C=None test AUC 0.516
+octa500_6m amd vessel ncm k=5 C=None test AUC 0.567
+octa500_6m amd vessel ncm k=12 C=None test AUC 0.603
+octa500_6m amd vessel ncm k=25 C=None test AUC 0.684
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+dinov3_l_sat batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_full/dinov3_l_sat.npy (300, 2048) 6s
+dinov3_l_sat batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_ilm/dinov3_l_sat.npy (300, 2048) 6s
+dinov3_l_sat batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_opl/dinov3_l_sat.npy (300, 2048) 6s
+saved dinov3_l_sat [(300, 2048), (300, 2048), (300, 2048)] (300, 6144)
+octa500_6m two dinov3_l_sat__full logreg k=1 C=0.01 test AUC 0.565
+octa500_6m two dinov3_l_sat__full logreg k=5 C=10 test AUC 0.639
+octa500_6m two dinov3_l_sat__full logreg k=12 C=10 test AUC 0.703
+octa500_6m two dinov3_l_sat__full logreg k=25 C=10 test AUC 0.759
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.834 F1 0.744; shuffled AUC 0.503
+octa500_6m two dinov3_l_sat__ilm logreg k=1 C=0.01 test AUC 0.584
+octa500_6m two dinov3_l_sat__ilm logreg k=5 C=10 test AUC 0.632
+octa500_6m two dinov3_l_sat__ilm logreg k=12 C=0.1 test AUC 0.680
+octa500_6m two dinov3_l_sat__ilm logreg k=25 C=1 test AUC 0.741
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.772 F1 0.692; shuffled AUC 0.502
+octa500_6m two dinov3_l_sat__opl logreg k=1 C=0.01 test AUC 0.590
+octa500_6m two dinov3_l_sat__opl logreg k=5 C=1 test AUC 0.679
+octa500_6m two dinov3_l_sat__opl logreg k=12 C=0.01 test AUC 0.731
+octa500_6m two dinov3_l_sat__opl logreg k=25 C=0.01 test AUC 0.761
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.1 AUC 0.792 F1 0.722; shuffled AUC 0.502
+octa500_6m two dinov3_l_sat__3slabs logreg k=1 C=0.01 test AUC 0.598
+octa500_6m two dinov3_l_sat__3slabs logreg k=5 C=10 test AUC 0.678
+octa500_6m two dinov3_l_sat__3slabs logreg k=12 C=1 test AUC 0.735
+octa500_6m two dinov3_l_sat__3slabs logreg k=25 C=1 test AUC 0.783
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.01 AUC 0.775 F1 0.666; shuffled AUC 0.504
+octa500_6m amd dinov3_l_sat__full logreg k=1 C=0.01 test AUC 0.556
+octa500_6m amd dinov3_l_sat__full logreg k=5 C=0.1 test AUC 0.638
+octa500_6m amd dinov3_l_sat__full logreg k=12 C=100 test AUC 0.665
+octa500_6m amd dinov3_l_sat__full logreg k=25 C=100 test AUC 0.713
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.741 F1 0.645; shuffled AUC 0.505
+octa500_6m amd dinov3_l_sat__ilm logreg k=1 C=0.01 test AUC 0.548
+octa500_6m amd dinov3_l_sat__ilm logreg k=5 C=10 test AUC 0.603
+octa500_6m amd dinov3_l_sat__ilm logreg k=12 C=1 test AUC 0.642
+octa500_6m amd dinov3_l_sat__ilm logreg k=25 C=0.1 test AUC 0.715
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.01 AUC 0.760 F1 0.719; shuffled AUC 0.504
+octa500_6m amd dinov3_l_sat__opl logreg k=1 C=0.01 test AUC 0.590
+octa500_6m amd dinov3_l_sat__opl logreg k=5 C=10 test AUC 0.680
+octa500_6m amd dinov3_l_sat__opl logreg k=12 C=1 test AUC 0.724
+octa500_6m amd dinov3_l_sat__opl logreg k=25 C=1 test AUC 0.767
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.778 F1 0.689; shuffled AUC 0.493
+octa500_6m amd dinov3_l_sat__3slabs logreg k=1 C=0.01 test AUC 0.583
+octa500_6m amd dinov3_l_sat__3slabs logreg k=5 C=0.1 test AUC 0.660
+octa500_6m amd dinov3_l_sat__3slabs logreg k=12 C=1 test AUC 0.715
+octa500_6m amd dinov3_l_sat__3slabs logreg k=25 C=1 test AUC 0.772
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.793 F1 0.719; shuffled AUC 0.502
+dinov3_l_lvd batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_full/dinov3_l_lvd.npy (300, 2048) 6s
+dinov3_l_lvd batch 0/10  2s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_ilm/dinov3_l_lvd.npy (300, 2048) 6s
+dinov3_l_lvd batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_opl/dinov3_l_lvd.npy (300, 2048) 6s
+saved dinov3_l_lvd [(300, 2048), (300, 2048), (300, 2048)] (300, 6144)
+octa500_6m two dinov3_l_lvd__full logreg k=1 C=0.01 test AUC 0.567
+octa500_6m two dinov3_l_lvd__full logreg k=5 C=100 test AUC 0.606
+octa500_6m two dinov3_l_lvd__full logreg k=12 C=10 test AUC 0.694
+octa500_6m two dinov3_l_lvd__full logreg k=25 C=10 test AUC 0.783
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.849 F1 0.747; shuffled AUC 0.498
+octa500_6m two dinov3_l_lvd__ilm logreg k=1 C=0.01 test AUC 0.578
+octa500_6m two dinov3_l_lvd__ilm logreg k=5 C=0.01 test AUC 0.618
+octa500_6m two dinov3_l_lvd__ilm logreg k=12 C=1 test AUC 0.681
+octa500_6m two dinov3_l_lvd__ilm logreg k=25 C=1 test AUC 0.736
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.789 F1 0.661; shuffled AUC 0.501
+octa500_6m two dinov3_l_lvd__opl logreg k=1 C=0.01 test AUC 0.594
+octa500_6m two dinov3_l_lvd__opl logreg k=5 C=1 test AUC 0.642
+octa500_6m two dinov3_l_lvd__opl logreg k=12 C=10 test AUC 0.704
+octa500_6m two dinov3_l_lvd__opl logreg k=25 C=100 test AUC 0.745
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.799 F1 0.669; shuffled AUC 0.496
+octa500_6m two dinov3_l_lvd__3slabs logreg k=1 C=0.01 test AUC 0.598
+octa500_6m two dinov3_l_lvd__3slabs logreg k=5 C=100 test AUC 0.643
+octa500_6m two dinov3_l_lvd__3slabs logreg k=12 C=100 test AUC 0.719
+octa500_6m two dinov3_l_lvd__3slabs logreg k=25 C=10 test AUC 0.785
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.825 F1 0.733; shuffled AUC 0.492
+octa500_6m amd dinov3_l_lvd__full logreg k=1 C=0.01 test AUC 0.558
+octa500_6m amd dinov3_l_lvd__full logreg k=5 C=1 test AUC 0.641
+octa500_6m amd dinov3_l_lvd__full logreg k=12 C=100 test AUC 0.700
+octa500_6m amd dinov3_l_lvd__full logreg k=25 C=1 test AUC 0.799
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.837 F1 0.741; shuffled AUC 0.497
+octa500_6m amd dinov3_l_lvd__ilm logreg k=1 C=0.01 test AUC 0.547
+octa500_6m amd dinov3_l_lvd__ilm logreg k=5 C=0.01 test AUC 0.588
+octa500_6m amd dinov3_l_lvd__ilm logreg k=12 C=1 test AUC 0.637
+octa500_6m amd dinov3_l_lvd__ilm logreg k=25 C=1 test AUC 0.695
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.706 F1 0.630; shuffled AUC 0.508
+octa500_6m amd dinov3_l_lvd__opl logreg k=1 C=0.01 test AUC 0.574
+octa500_6m amd dinov3_l_lvd__opl logreg k=5 C=100 test AUC 0.652
+octa500_6m amd dinov3_l_lvd__opl logreg k=12 C=10 test AUC 0.737
+octa500_6m amd dinov3_l_lvd__opl logreg k=25 C=10 test AUC 0.815
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.837 F1 0.777; shuffled AUC 0.493
+octa500_6m amd dinov3_l_lvd__3slabs logreg k=1 C=0.01 test AUC 0.567
+octa500_6m amd dinov3_l_lvd__3slabs logreg k=5 C=10 test AUC 0.646
+octa500_6m amd dinov3_l_lvd__3slabs logreg k=12 C=100 test AUC 0.736
+octa500_6m amd dinov3_l_lvd__3slabs logreg k=25 C=10 test AUC 0.845
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.896 F1 0.754; shuffled AUC 0.498
+dinov2_l batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_full/dinov2_l.npy (300, 2048) 6s
+dinov2_l batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_ilm/dinov2_l.npy (300, 2048) 7s
+dinov2_l batch 0/10  2s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_opl/dinov2_l.npy (300, 2048) 7s
+saved dinov2_l [(300, 2048), (300, 2048), (300, 2048)] (300, 6144)
+octa500_6m two dinov2_l__full logreg k=1 C=0.01 test AUC 0.557
+octa500_6m two dinov2_l__full logreg k=5 C=10 test AUC 0.613
+octa500_6m two dinov2_l__full logreg k=12 C=100 test AUC 0.690
+octa500_6m two dinov2_l__full logreg k=25 C=10 test AUC 0.770
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.869 F1 0.736; shuffled AUC 0.498
+octa500_6m two dinov2_l__ilm logreg k=1 C=0.01 test AUC 0.545
+octa500_6m two dinov2_l__ilm logreg k=5 C=100 test AUC 0.573
+octa500_6m two dinov2_l__ilm logreg k=12 C=100 test AUC 0.628
+octa500_6m two dinov2_l__ilm logreg k=25 C=10 test AUC 0.707
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.775 F1 0.640; shuffled AUC 0.499
+octa500_6m two dinov2_l__opl logreg k=1 C=0.01 test AUC 0.563
+octa500_6m two dinov2_l__opl logreg k=5 C=100 test AUC 0.625
+octa500_6m two dinov2_l__opl logreg k=12 C=10 test AUC 0.693
+octa500_6m two dinov2_l__opl logreg k=25 C=1 test AUC 0.744
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.825 F1 0.738; shuffled AUC 0.496
+octa500_6m two dinov2_l__3slabs logreg k=1 C=0.01 test AUC 0.566
+octa500_6m two dinov2_l__3slabs logreg k=5 C=100 test AUC 0.624
+octa500_6m two dinov2_l__3slabs logreg k=12 C=100 test AUC 0.711
+octa500_6m two dinov2_l__3slabs logreg k=25 C=10 test AUC 0.805
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.884 F1 0.782; shuffled AUC 0.498
+octa500_6m amd dinov2_l__full logreg k=1 C=0.01 test AUC 0.562
+octa500_6m amd dinov2_l__full logreg k=5 C=100 test AUC 0.669
+octa500_6m amd dinov2_l__full logreg k=12 C=10 test AUC 0.759
+octa500_6m amd dinov2_l__full logreg k=25 C=10 test AUC 0.847
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.1 AUC 0.872 F1 0.816; shuffled AUC 0.504
+octa500_6m amd dinov2_l__ilm logreg k=1 C=0.01 test AUC 0.532
+octa500_6m amd dinov2_l__ilm logreg k=5 C=1 test AUC 0.575
+octa500_6m amd dinov2_l__ilm logreg k=12 C=1 test AUC 0.626
+octa500_6m amd dinov2_l__ilm logreg k=25 C=10 test AUC 0.735
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.793 F1 0.592; shuffled AUC 0.503
+octa500_6m amd dinov2_l__opl logreg k=1 C=0.01 test AUC 0.565
+octa500_6m amd dinov2_l__opl logreg k=5 C=100 test AUC 0.664
+octa500_6m amd dinov2_l__opl logreg k=12 C=100 test AUC 0.736
+octa500_6m amd dinov2_l__opl logreg k=25 C=10 test AUC 0.787
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.1 AUC 0.775 F1 0.710; shuffled AUC 0.498
+octa500_6m amd dinov2_l__3slabs logreg k=1 C=0.01 test AUC 0.558
+octa500_6m amd dinov2_l__3slabs logreg k=5 C=100 test AUC 0.661
+octa500_6m amd dinov2_l__3slabs logreg k=12 C=10 test AUC 0.753
+octa500_6m amd dinov2_l__3slabs logreg k=25 C=100 test AUC 0.857
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.889 F1 0.744; shuffled AUC 0.499
+biomedclip batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_full/biomedclip.npy (300, 512) 1s
+biomedclip batch 0/10  0s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_ilm/biomedclip.npy (300, 512) 1s
+biomedclip batch 0/10  1s
+saved /home/hoilam/eye/macular-degen-classfication/features/octa500_6m_opl/biomedclip.npy (300, 512) 1s
+saved biomedclip [(300, 512), (300, 512), (300, 512)] (300, 1536)
+octa500_6m two biomedclip__full logreg k=1 C=0.01 test AUC 0.588
+octa500_6m two biomedclip__full logreg k=5 C=10 test AUC 0.654
+octa500_6m two biomedclip__full logreg k=12 C=1 test AUC 0.733
+octa500_6m two biomedclip__full logreg k=25 C=10 test AUC 0.748
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.743 F1 0.646; shuffled AUC 0.500
+octa500_6m two biomedclip__ilm logreg k=1 C=0.01 test AUC 0.559
+octa500_6m two biomedclip__ilm logreg k=5 C=1 test AUC 0.620
+octa500_6m two biomedclip__ilm logreg k=12 C=10 test AUC 0.670
+octa500_6m two biomedclip__ilm logreg k=25 C=1 test AUC 0.746
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.811 F1 0.696; shuffled AUC 0.502
+octa500_6m two biomedclip__opl logreg k=1 C=0.01 test AUC 0.555
+octa500_6m two biomedclip__opl logreg k=5 C=1 test AUC 0.618
+octa500_6m two biomedclip__opl logreg k=12 C=10 test AUC 0.661
+octa500_6m two biomedclip__opl logreg k=25 C=10 test AUC 0.695
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.741 F1 0.642; shuffled AUC 0.499
+octa500_6m two biomedclip__3slabs logreg k=1 C=0.01 test AUC 0.584
+octa500_6m two biomedclip__3slabs logreg k=5 C=100 test AUC 0.662
+octa500_6m two biomedclip__3slabs logreg k=12 C=100 test AUC 0.730
+octa500_6m two biomedclip__3slabs logreg k=25 C=10 test AUC 0.779
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.824 F1 0.676; shuffled AUC 0.500
+octa500_6m amd biomedclip__full logreg k=1 C=0.01 test AUC 0.643
+octa500_6m amd biomedclip__full logreg k=5 C=100 test AUC 0.767
+octa500_6m amd biomedclip__full logreg k=12 C=10 test AUC 0.821
+octa500_6m amd biomedclip__full logreg k=25 C=100 test AUC 0.850
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.896 F1 0.754; shuffled AUC 0.493
+octa500_6m amd biomedclip__ilm logreg k=1 C=0.01 test AUC 0.565
+octa500_6m amd biomedclip__ilm logreg k=5 C=0.01 test AUC 0.642
+octa500_6m amd biomedclip__ilm logreg k=12 C=1 test AUC 0.724
+octa500_6m amd biomedclip__ilm logreg k=25 C=10 test AUC 0.765
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.778 F1 0.732; shuffled AUC 0.501
+octa500_6m amd biomedclip__opl logreg k=1 C=0.01 test AUC 0.587
+octa500_6m amd biomedclip__opl logreg k=5 C=100 test AUC 0.688
+octa500_6m amd biomedclip__opl logreg k=12 C=100 test AUC 0.740
+octa500_6m amd biomedclip__opl logreg k=25 C=100 test AUC 0.815
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.840 F1 0.801; shuffled AUC 0.494
+octa500_6m amd biomedclip__3slabs logreg k=1 C=0.01 test AUC 0.627
+octa500_6m amd biomedclip__3slabs logreg k=5 C=10 test AUC 0.748
+octa500_6m amd biomedclip__3slabs logreg k=12 C=100 test AUC 0.803
+octa500_6m amd biomedclip__3slabs logreg k=25 C=100 test AUC 0.843
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.869 F1 0.868; shuffled AUC 0.500
+OCTA500_6MM DONE

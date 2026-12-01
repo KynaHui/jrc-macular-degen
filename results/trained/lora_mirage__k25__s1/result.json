@@ -1,0 +1,15 @@
+{
+ "tag": "lora_mirage__k25__s1",
+ "arch": "lora_mirage",
+ "k": "25",
+ "seed": 1,
+ "size": 512,
+ "every": 1,
+ "n_train": 50,
+ "best_step": 25,
+ "val_auc": 0.8293847545973272,
+ "test_auc": 0.8461931159356262,
+ "test_bacc": 0.7556639719645859,
+ "test_f1": 0.6181115918511486,
+ "minutes": 7.2
+}

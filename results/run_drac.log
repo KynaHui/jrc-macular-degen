@@ -1,0 +1,182 @@
+dinov3_l_lvd batch 0/20  2s
+saved /home/hoilam/eye/amd_response/features/drac/dinov3_l_lvd.npy (611, 2048) 12s
+dinov3_l_sat batch 0/20  2s
+saved /home/hoilam/eye/amd_response/features/drac/dinov3_l_sat.npy (611, 2048) 12s
+dinov2_l batch 0/20  2s
+saved /home/hoilam/eye/amd_response/features/drac/dinov2_l.npy (611, 2048) 13s
+effb5_in1k batch 0/20  1s
+saved /home/hoilam/eye/amd_response/features/drac/effb5_in1k.npy (611, 2048) 4s
+biomedclip batch 0/20  1s
+saved /home/hoilam/eye/amd_response/features/drac/biomedclip.npy (611, 512) 1s
+drac two dinov3_l_lvd logreg k=1 C=0.01 test AUC 0.681
+drac two dinov3_l_lvd logreg k=5 C=1 test AUC 0.821
+drac two dinov3_l_lvd logreg k=12 C=1 test AUC 0.863
+drac two dinov3_l_lvd logreg k=25 C=10 test AUC 0.885
+drac two dinov3_l_lvd logreg k=50 C=10 test AUC 0.903
+drac two dinov3_l_lvd logreg k=100 C=10 test AUC 0.922
+all labels: C=10 AUC 0.930 F1 0.852; shuffled AUC 0.607
+drac two dinov3_l_lvd ncm k=1 C=None test AUC 0.681
+drac two dinov3_l_lvd ncm k=5 C=None test AUC 0.821
+drac two dinov3_l_lvd ncm k=12 C=None test AUC 0.861
+drac two dinov3_l_lvd ncm k=25 C=None test AUC 0.876
+drac two dinov3_l_lvd ncm k=50 C=None test AUC 0.882
+drac two dinov3_l_lvd ncm k=100 C=None test AUC 0.885
+drac three dinov3_l_lvd logreg k=1 C=0.01 test AUC 0.699
+drac three dinov3_l_lvd logreg k=5 C=10 test AUC 0.774
+drac three dinov3_l_lvd logreg k=12 C=10 test AUC 0.808
+drac three dinov3_l_lvd logreg k=25 C=10 test AUC 0.839
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.897 F1 0.728; shuffled AUC 0.526
+drac three dinov3_l_lvd ncm k=1 C=None test AUC 0.691
+drac three dinov3_l_lvd ncm k=5 C=None test AUC 0.772
+drac three dinov3_l_lvd ncm k=12 C=None test AUC 0.799
+drac three dinov3_l_lvd ncm k=25 C=None test AUC 0.820
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+drac two dinov3_l_sat logreg k=1 C=0.01 test AUC 0.679
+drac two dinov3_l_sat logreg k=5 C=10 test AUC 0.809
+drac two dinov3_l_sat logreg k=12 C=10 test AUC 0.872
+drac two dinov3_l_sat logreg k=25 C=10 test AUC 0.899
+drac two dinov3_l_sat logreg k=50 C=10 test AUC 0.916
+drac two dinov3_l_sat logreg k=100 C=10 test AUC 0.930
+all labels: C=100 AUC 0.934 F1 0.884; shuffled AUC 0.498
+drac two dinov3_l_sat ncm k=1 C=None test AUC 0.679
+drac two dinov3_l_sat ncm k=5 C=None test AUC 0.806
+drac two dinov3_l_sat ncm k=12 C=None test AUC 0.854
+drac two dinov3_l_sat ncm k=25 C=None test AUC 0.868
+drac two dinov3_l_sat ncm k=50 C=None test AUC 0.868
+drac two dinov3_l_sat ncm k=100 C=None test AUC 0.870
+drac three dinov3_l_sat logreg k=1 C=1 test AUC 0.679
+drac three dinov3_l_sat logreg k=5 C=100 test AUC 0.772
+drac three dinov3_l_sat logreg k=12 C=10 test AUC 0.822
+drac three dinov3_l_sat logreg k=25 C=10 test AUC 0.861
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.908 F1 0.733; shuffled AUC 0.489
+drac three dinov3_l_sat ncm k=1 C=None test AUC 0.675
+drac three dinov3_l_sat ncm k=5 C=None test AUC 0.760
+drac three dinov3_l_sat ncm k=12 C=None test AUC 0.789
+drac three dinov3_l_sat ncm k=25 C=None test AUC 0.807
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+drac two dinov2_l logreg k=1 C=0.01 test AUC 0.738
+drac two dinov2_l logreg k=5 C=1 test AUC 0.863
+drac two dinov2_l logreg k=12 C=1 test AUC 0.891
+drac two dinov2_l logreg k=25 C=1 test AUC 0.904
+drac two dinov2_l logreg k=50 C=1 test AUC 0.914
+drac two dinov2_l logreg k=100 C=1 test AUC 0.924
+all labels: C=1 AUC 0.930 F1 0.858; shuffled AUC 0.511
+drac two dinov2_l ncm k=1 C=None test AUC 0.738
+drac two dinov2_l ncm k=5 C=None test AUC 0.862
+drac two dinov2_l ncm k=12 C=None test AUC 0.883
+drac two dinov2_l ncm k=25 C=None test AUC 0.886
+drac two dinov2_l ncm k=50 C=None test AUC 0.888
+drac two dinov2_l ncm k=100 C=None test AUC 0.888
+drac three dinov2_l logreg k=1 C=0.01 test AUC 0.736
+drac three dinov2_l logreg k=5 C=10 test AUC 0.794
+drac three dinov2_l logreg k=12 C=10 test AUC 0.824
+drac three dinov2_l logreg k=25 C=1 test AUC 0.851
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.899 F1 0.699; shuffled AUC 0.499
+drac three dinov2_l ncm k=1 C=None test AUC 0.726
+drac three dinov2_l ncm k=5 C=None test AUC 0.791
+drac three dinov2_l ncm k=12 C=None test AUC 0.814
+drac three dinov2_l ncm k=25 C=None test AUC 0.837
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+drac two effb5_in1k logreg k=1 C=0.01 test AUC 0.612
+drac two effb5_in1k logreg k=5 C=0.01 test AUC 0.725
+drac two effb5_in1k logreg k=12 C=1 test AUC 0.780
+drac two effb5_in1k logreg k=25 C=10 test AUC 0.824
+drac two effb5_in1k logreg k=50 C=10 test AUC 0.858
+drac two effb5_in1k logreg k=100 C=10 test AUC 0.886
+all labels: C=100 AUC 0.895 F1 0.808; shuffled AUC 0.528
+drac two effb5_in1k ncm k=1 C=None test AUC 0.612
+drac two effb5_in1k ncm k=5 C=None test AUC 0.724
+drac two effb5_in1k ncm k=12 C=None test AUC 0.775
+drac two effb5_in1k ncm k=25 C=None test AUC 0.805
+drac two effb5_in1k ncm k=50 C=None test AUC 0.821
+drac two effb5_in1k ncm k=100 C=None test AUC 0.830
+drac three effb5_in1k logreg k=1 C=0.1 test AUC 0.611
+drac three effb5_in1k logreg k=5 C=1 test AUC 0.704
+drac three effb5_in1k logreg k=12 C=10 test AUC 0.763
+drac three effb5_in1k logreg k=25 C=10 test AUC 0.809
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.862 F1 0.661; shuffled AUC 0.494
+drac three effb5_in1k ncm k=1 C=None test AUC 0.609
+drac three effb5_in1k ncm k=5 C=None test AUC 0.698
+drac three effb5_in1k ncm k=12 C=None test AUC 0.742
+drac three effb5_in1k ncm k=25 C=None test AUC 0.768
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+drac two biomedclip logreg k=1 C=0.01 test AUC 0.630
+drac two biomedclip logreg k=5 C=10 test AUC 0.744
+drac two biomedclip logreg k=12 C=1 test AUC 0.807
+drac two biomedclip logreg k=25 C=10 test AUC 0.834
+drac two biomedclip logreg k=50 C=10 test AUC 0.853
+drac two biomedclip logreg k=100 C=10 test AUC 0.874
+all labels: C=10 AUC 0.885 F1 0.815; shuffled AUC 0.494
+drac two biomedclip ncm k=1 C=None test AUC 0.630
+drac two biomedclip ncm k=5 C=None test AUC 0.750
+drac two biomedclip ncm k=12 C=None test AUC 0.803
+drac two biomedclip ncm k=25 C=None test AUC 0.828
+drac two biomedclip ncm k=50 C=None test AUC 0.836
+drac two biomedclip ncm k=100 C=None test AUC 0.841
+drac three biomedclip logreg k=1 C=0.01 test AUC 0.636
+drac three biomedclip logreg k=5 C=1 test AUC 0.705
+drac three biomedclip logreg k=12 C=1 test AUC 0.738
+drac three biomedclip logreg k=25 C=1 test AUC 0.766
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.820 F1 0.581; shuffled AUC 0.496
+drac three biomedclip ncm k=1 C=None test AUC 0.630
+drac three biomedclip ncm k=5 C=None test AUC 0.698
+drac three biomedclip ncm k=12 C=None test AUC 0.728
+drac three biomedclip ncm k=25 C=None test AUC 0.750
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+dataset  task        model method        k  n_draws  auc_mean   auc_lo   auc_hi  bacc_mean  f1_mean     C  relaxed
+   drac three   biomedclip logreg       25      100  0.766325 0.722642 0.812902   0.561536 0.524743   1.0    False
+   drac three   biomedclip logreg      all        1  0.820372 0.820372 0.820372   0.591706 0.581449   1.0    False
+   drac three   biomedclip logreg shuffled       10  0.496496 0.410669 0.583274   0.316519 0.303399   1.0    False
+   drac three   biomedclip    ncm       25      100  0.750087 0.695973 0.791079   0.551784 0.482545   NaN    False
+   drac three     dinov2_l logreg       25      100  0.851347 0.800331 0.877222   0.688307 0.623393   1.0    False
+   drac three     dinov2_l logreg      all        1  0.898673 0.898673 0.898673   0.729505 0.698970   1.0    False
+   drac three     dinov2_l logreg shuffled       10  0.499126 0.394363 0.597573   0.322246 0.318947   1.0    False
+   drac three     dinov2_l    ncm       25      100  0.836867 0.792659 0.862229   0.638118 0.523919   NaN    False
+   drac three dinov3_l_lvd logreg       25      100  0.838535 0.802190 0.871550   0.656027 0.623718  10.0    False
+   drac three dinov3_l_lvd logreg      all        1  0.897136 0.897136 0.897136   0.726604 0.727557  10.0    False
+   drac three dinov3_l_lvd logreg shuffled        1  0.526263 0.526263 0.526263   0.384492 0.384111  10.0    False
+   drac three dinov3_l_lvd    ncm       25      100  0.820058 0.788318 0.850514   0.632835 0.555452   NaN    False
+   drac three dinov3_l_sat logreg       25      100  0.860936 0.825690 0.894070   0.692032 0.654660  10.0    False
+   drac three dinov3_l_sat logreg      all        1  0.907589 0.907589 0.907589   0.724199 0.732707  10.0    False
+   drac three dinov3_l_sat logreg shuffled       10  0.488774 0.416839 0.565793   0.323640 0.322858  10.0    False
+   drac three dinov3_l_sat    ncm       25      100  0.806967 0.779345 0.842761   0.610757 0.524331   NaN    False
+   drac three   effb5_in1k logreg       25      100  0.808732 0.772816 0.848507   0.622387 0.592188  10.0    False
+   drac three   effb5_in1k logreg      all        1  0.862467 0.862467 0.862467   0.660556 0.660735  10.0    False
+   drac three   effb5_in1k logreg shuffled       10  0.494073 0.414977 0.560243   0.339889 0.339669  10.0    False
+   drac three   effb5_in1k    ncm       25      100  0.768099 0.726297 0.807388   0.570368 0.518177   NaN    False
+   drac   two   biomedclip logreg       25      100  0.833506 0.767784 0.874198   0.758831 0.757570  10.0    False
+   drac   two   biomedclip logreg      all        1  0.884611 0.884611 0.884611   0.816637 0.814867  10.0    False
+   drac   two   biomedclip logreg shuffled       10  0.494450 0.378865 0.587635   0.495134 0.494619  10.0    False
+   drac   two   biomedclip    ncm       25      100  0.828318 0.781881 0.860867   0.774113 0.774933   NaN    False
+   drac   two     dinov2_l logreg       25      100  0.904145 0.882861 0.922900   0.823108 0.823938   1.0    False
+   drac   two     dinov2_l logreg      all        1  0.930125 0.930125 0.930125   0.857873 0.857873   1.0    False
+   drac   two     dinov2_l logreg shuffled       10  0.511277 0.270668 0.684670   0.510190 0.509294   1.0    False
+   drac   two     dinov2_l    ncm       25      100  0.885561 0.862285 0.909516   0.804405 0.805334   NaN    False
+   drac   two dinov3_l_lvd logreg       25      100  0.884670 0.845065 0.913036   0.809110 0.809602  10.0    False
+   drac   two dinov3_l_lvd logreg      all        1  0.929531 0.929531 0.929531   0.850327 0.851679  10.0    False
+   drac   two dinov3_l_lvd logreg shuffled        1  0.607011 0.607011 0.607011   0.566072 0.566025  10.0    False
+   drac   two dinov3_l_lvd    ncm       25      100  0.876077 0.849373 0.895912   0.810066 0.811444   NaN    False
+   drac   two dinov3_l_sat logreg       25      100  0.898724 0.867145 0.924097   0.826368 0.827383  10.0    False
+   drac   two dinov3_l_sat logreg      all        1  0.933928 0.933928 0.933928   0.881462 0.884058 100.0    False
+   drac   two dinov3_l_sat logreg shuffled       10  0.497564 0.397213 0.582849   0.499031 0.498221 100.0    False
+   drac   two dinov3_l_sat    ncm       25      100  0.867516 0.834159 0.906251   0.781997 0.782228   NaN    False
+   drac   two   effb5_in1k logreg       25      100  0.824392 0.776052 0.864545   0.745724 0.745615  10.0    False
+   drac   two   effb5_in1k logreg      all        1  0.895187 0.895187 0.895187   0.806595 0.807732 100.0    False
+   drac   two   effb5_in1k logreg shuffled       10  0.527617 0.452504 0.599522   0.525853 0.525441 100.0    False
+   drac   two   effb5_in1k    ncm       25      100  0.805388 0.753981 0.843072   0.728677 0.729707   NaN    False
+DRAC DONE

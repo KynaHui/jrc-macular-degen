@@ -1,0 +1,15 @@
+17:04:30 lora_mirage__k12__s0: train 24 cases [12, 12], val subset 1000, test 7839, size 512, every 1
+17:04:37 trainable parameters 1,204,226; batch 16; steps 300 (2 per epoch); validation every 25
+17:05:15 step 25/300 epoch 12.50 loss 0.029 val AUC 0.834 (best 0.834) 38s
+17:05:52 step 50/300 epoch 25.00 loss 0.001 val AUC 0.842 (best 0.842) 76s
+17:06:33 step 75/300 epoch 37.50 loss 0.001 val AUC 0.841 (best 0.842) 117s
+17:07:32 step 100/300 epoch 50.00 loss 0.000 val AUC 0.842 (best 0.842) 175s
+17:08:16 step 125/300 epoch 62.50 loss 0.000 val AUC 0.841 (best 0.842) 219s
+17:08:54 step 150/300 epoch 75.00 loss 0.000 val AUC 0.841 (best 0.842) 258s
+17:09:40 step 175/300 epoch 87.50 loss 0.000 val AUC 0.841 (best 0.842) 304s
+17:11:10 step 200/300 epoch 100.00 loss 0.000 val AUC 0.840 (best 0.842) 393s
+17:12:07 step 225/300 epoch 112.50 loss 0.000 val AUC 0.840 (best 0.842) 451s
+17:13:03 step 250/300 epoch 125.00 loss 0.000 val AUC 0.840 (best 0.842) 506s
+17:14:07 step 275/300 epoch 137.50 loss 0.000 val AUC 0.840 (best 0.842) 570s
+17:15:03 step 300/300 epoch 150.00 loss 0.000 val AUC 0.839 (best 0.842) 627s
+17:16:29 done: test AUC 0.849, balanced accuracy 0.773, macro-F1 0.650

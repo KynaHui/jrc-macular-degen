@@ -1,0 +1,2 @@
+dataset,task,model,method,n_classes,phase,k,seed,C,relaxed_groups,n_train,auc,bacc,f1
+mario,two,lora_mirage_fix100,finetune,2,test,25,4,,False,50,0.8756477004408401,0.7826018397560767,0.7185778184316298

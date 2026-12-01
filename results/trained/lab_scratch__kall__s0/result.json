@@ -1,0 +1,15 @@
+{
+ "tag": "lab_scratch__kall__s0",
+ "arch": "lab_scratch",
+ "k": "all",
+ "seed": 0,
+ "size": 512,
+ "every": 1,
+ "n_train": 13201,
+ "best_step": 52832,
+ "val_auc": 0.9180595128590552,
+ "test_auc": 0.9363239678049484,
+ "test_bacc": 0.8548913804423626,
+ "test_f1": 0.8196106461901753,
+ "minutes": 522.2
+}

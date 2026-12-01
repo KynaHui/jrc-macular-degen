@@ -1,0 +1,269 @@
+Disease  AMD  CNV  DR  NORMAL  All
+split                             
+pool       4    2  14      80  100
+test       2    2   8      48   60
+val        0    1   7      32   40
+All        6    5  29     160  200
+exists /home/hoilam/eye/macular-degen-classfication/features/octa500/dinov3_l_lvd.npy
+exists /home/hoilam/eye/macular-degen-classfication/features/octa500/dinov3_l_sat.npy
+exists /home/hoilam/eye/macular-degen-classfication/features/octa500/dinov2_l.npy
+exists /home/hoilam/eye/macular-degen-classfication/features/octa500/effb5_in1k.npy
+exists /home/hoilam/eye/macular-degen-classfication/features/octa500/biomedclip.npy
+exists /home/hoilam/eye/macular-degen-classfication/features/octa500/retfound_dinov2.npy
+octa500 two dinov3_l_lvd logreg k=1 C=0.01 test AUC 0.670
+octa500 two dinov3_l_lvd logreg k=5 C=1 test AUC 0.798
+octa500 two dinov3_l_lvd logreg k=12 C=10 test AUC 0.867
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.944 F1 0.856; shuffled AUC 0.496
+octa500 two dinov3_l_lvd ncm k=1 C=None test AUC 0.670
+octa500 two dinov3_l_lvd ncm k=5 C=None test AUC 0.789
+octa500 two dinov3_l_lvd ncm k=12 C=None test AUC 0.830
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500 two dinov3_l_sat logreg k=1 C=0.01 test AUC 0.736
+octa500 two dinov3_l_sat logreg k=5 C=0.01 test AUC 0.876
+octa500 two dinov3_l_sat logreg k=12 C=1 test AUC 0.912
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.922 F1 0.889; shuffled AUC 0.505
+octa500 two dinov3_l_sat ncm k=1 C=None test AUC 0.736
+octa500 two dinov3_l_sat ncm k=5 C=None test AUC 0.872
+octa500 two dinov3_l_sat ncm k=12 C=None test AUC 0.904
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500 two dinov2_l logreg k=1 C=0.01 test AUC 0.674
+octa500 two dinov2_l logreg k=5 C=1 test AUC 0.801
+octa500 two dinov2_l logreg k=12 C=1 test AUC 0.848
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=1 AUC 0.899 F1 0.785; shuffled AUC 0.502
+octa500 two dinov2_l ncm k=1 C=None test AUC 0.674
+octa500 two dinov2_l ncm k=5 C=None test AUC 0.793
+octa500 two dinov2_l ncm k=12 C=None test AUC 0.831
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500 two effb5_in1k logreg k=1 C=0.01 test AUC 0.616
+octa500 two effb5_in1k logreg k=5 C=10 test AUC 0.714
+octa500 two effb5_in1k logreg k=12 C=10 test AUC 0.762
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=10 AUC 0.826 F1 0.719; shuffled AUC 0.504
+octa500 two effb5_in1k ncm k=1 C=None test AUC 0.616
+octa500 two effb5_in1k ncm k=5 C=None test AUC 0.703
+octa500 two effb5_in1k ncm k=12 C=None test AUC 0.732
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500 two biomedclip logreg k=1 C=0.01 test AUC 0.725
+octa500 two biomedclip logreg k=5 C=0.01 test AUC 0.848
+octa500 two biomedclip logreg k=12 C=0.01 test AUC 0.884
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.01 AUC 0.911 F1 0.792; shuffled AUC 0.498
+octa500 two biomedclip ncm k=1 C=None test AUC 0.725
+octa500 two biomedclip ncm k=5 C=None test AUC 0.842
+octa500 two biomedclip ncm k=12 C=None test AUC 0.875
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500 two retfound_dinov2 logreg k=1 C=0.01 test AUC 0.740
+octa500 two retfound_dinov2 logreg k=5 C=0.1 test AUC 0.833
+octa500 two retfound_dinov2 logreg k=12 C=0.1 test AUC 0.849
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=0.1 AUC 0.859 F1 0.722; shuffled AUC 0.507
+octa500 two retfound_dinov2 ncm k=1 C=None test AUC 0.740
+octa500 two retfound_dinov2 ncm k=5 C=None test AUC 0.828
+octa500 two retfound_dinov2 ncm k=12 C=None test AUC 0.846
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+octa500 two vessel logreg k=1 C=0.01 test AUC 0.519
+octa500 two vessel logreg k=5 C=100 test AUC 0.579
+octa500 two vessel logreg k=12 C=100 test AUC 0.644
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+all labels: C=100 AUC 0.670 F1 0.615; shuffled AUC 0.489
+octa500 two vessel ncm k=1 C=None test AUC 0.519
+octa500 two vessel ncm k=5 C=None test AUC 0.577
+octa500 two vessel ncm k=12 C=None test AUC 0.638
+skip k=25: a class has fewer than 25 pool cases
+skip k=50: a class has fewer than 50 pool cases
+skip k=100: a class has fewer than 100 pool cases
+dataset  task           model   method        k  n_draws  auc_mean   auc_lo   auc_hi  bacc_mean  f1_mean      C  relaxed
+   drac three      biomedclip   logreg       25      100  0.766325 0.722642 0.812902   0.561536 0.524743   1.00    False
+   drac three      biomedclip   logreg      all        1  0.820372 0.820372 0.820372   0.591706 0.581449   1.00    False
+   drac three      biomedclip   logreg shuffled       10  0.496496 0.410669 0.583274   0.316519 0.303399   1.00    False
+   drac three      biomedclip      ncm       25      100  0.750087 0.695973 0.791079   0.551784 0.482545    NaN    False
+   drac three      biomedclip     self       25      100  0.766311 0.722642 0.812902   0.561401 0.524602   1.00    False
+   drac three        dinov2_l   logreg       25      100  0.851347 0.800331 0.877222   0.688307 0.623393   1.00    False
+   drac three        dinov2_l   logreg      all        1  0.898673 0.898673 0.898673   0.729505 0.698970   1.00    False
+   drac three        dinov2_l   logreg shuffled       10  0.499126 0.394363 0.597573   0.322246 0.318947   1.00    False
+   drac three        dinov2_l      ncm       25      100  0.836867 0.792659 0.862229   0.638118 0.523919    NaN    False
+   drac three        dinov2_l     self       25      100  0.851221 0.800331 0.877222   0.688011 0.623238   1.00    False
+   drac three    dinov3_l_lvd   logreg       25      100  0.838535 0.802190 0.871550   0.656027 0.623718  10.00    False
+   drac three    dinov3_l_lvd   logreg      all        1  0.897136 0.897136 0.897136   0.726604 0.727557  10.00    False
+   drac three    dinov3_l_lvd   logreg shuffled       10  0.494749 0.426774 0.559676   0.330691 0.329947  10.00    False
+   drac three    dinov3_l_lvd      ncm       25      100  0.820058 0.788318 0.850514   0.632835 0.555452    NaN    False
+   drac three    dinov3_l_lvd     self       25      100  0.830287 0.789730 0.863590   0.645072 0.610940  10.00    False
+   drac three    dinov3_l_sat   logreg       25      100  0.860936 0.825690 0.894070   0.692032 0.654660  10.00    False
+   drac three    dinov3_l_sat   logreg      all        1  0.907589 0.907589 0.907589   0.724199 0.732707  10.00    False
+   drac three    dinov3_l_sat   logreg shuffled       10  0.488774 0.416839 0.565793   0.323640 0.322858  10.00    False
+   drac three    dinov3_l_sat      ncm       25      100  0.806967 0.779345 0.842761   0.610757 0.524331    NaN    False
+   drac three    dinov3_l_sat     self       25      100  0.850457 0.811924 0.882860   0.681413 0.640239  10.00    False
+   drac three      effb5_in1k   logreg       25      100  0.808732 0.772816 0.848507   0.622387 0.592188  10.00    False
+   drac three      effb5_in1k   logreg      all        1  0.862467 0.862467 0.862467   0.660556 0.660735  10.00    False
+   drac three      effb5_in1k   logreg shuffled       10  0.494073 0.414977 0.560243   0.339889 0.339669  10.00    False
+   drac three      effb5_in1k      ncm       25      100  0.768099 0.726297 0.807388   0.570368 0.518177    NaN    False
+   drac three      effb5_in1k     self       25      100  0.805584 0.764889 0.842998   0.622035 0.588644  10.00    False
+   drac three    retfound_cfp   logreg       25      100  0.765093 0.718035 0.802560   0.566571 0.530142   1.00    False
+   drac three    retfound_cfp   logreg      all        1  0.815600 0.815600 0.815600   0.601408 0.579282   1.00    False
+   drac three    retfound_cfp   logreg shuffled       10  0.512777 0.465884 0.583402   0.342215 0.336882   1.00    False
+   drac three    retfound_cfp      ncm       25      100  0.712158 0.672377 0.755035   0.503049 0.460069    NaN    False
+   drac three retfound_dinov2   logreg       25      100  0.781454 0.738658 0.825149   0.603382 0.559534  10.00    False
+   drac three retfound_dinov2   logreg      all        1  0.826928 0.826928 0.826928   0.623068 0.593530   1.00    False
+   drac three retfound_dinov2   logreg shuffled       10  0.495939 0.385083 0.615203   0.333243 0.325645   1.00    False
+   drac three retfound_dinov2      ncm       25      100  0.732382 0.701618 0.766544   0.535110 0.457739    NaN    False
+   drac   two      biomedclip   logreg       25      100  0.833506 0.767784 0.874198   0.758831 0.757570  10.00    False
+   drac   two      biomedclip   logreg      all        1  0.884611 0.884611 0.884611   0.816637 0.814867  10.00    False
+   drac   two      biomedclip   logreg shuffled       10  0.494450 0.378865 0.587635   0.495134 0.494619  10.00    False
+   drac   two      biomedclip      ncm       25      100  0.828318 0.781881 0.860867   0.774113 0.774933    NaN    False
+   drac   two      biomedclip     self       25      100  0.837034 0.772935 0.881824   0.764923 0.764020  10.00    False
+   drac   two        dinov2_l   logreg       25      100  0.904145 0.882861 0.922900   0.823108 0.823938   1.00    False
+   drac   two        dinov2_l   logreg      all        1  0.930125 0.930125 0.930125   0.857873 0.857873   1.00    False
+   drac   two        dinov2_l   logreg shuffled       10  0.511277 0.270668 0.684670   0.510190 0.509294   1.00    False
+   drac   two        dinov2_l      ncm       25      100  0.885561 0.862285 0.909516   0.804405 0.805334    NaN    False
+   drac   two        dinov2_l     self       25      100  0.904100 0.881337 0.922900   0.823109 0.824017   1.00    False
+   drac   two    dinov3_l_lvd   logreg       25      100  0.884670 0.845065 0.913036   0.809110 0.809602  10.00    False
+   drac   two    dinov3_l_lvd   logreg      all        1  0.929531 0.929531 0.929531   0.850327 0.851679  10.00    False
+   drac   two    dinov3_l_lvd   logreg shuffled       10  0.488105 0.372926 0.591904   0.487671 0.487222  10.00    False
+   drac   two    dinov3_l_lvd      ncm       25      100  0.876077 0.849373 0.895912   0.810066 0.811444    NaN    False
+   drac   two    dinov3_l_lvd     self       25      100  0.883862 0.857273 0.909427   0.808734 0.809413  10.00    False
+   drac   two    dinov3_l_sat   logreg       25      100  0.898724 0.867145 0.924097   0.826368 0.827383  10.00    False
+   drac   two    dinov3_l_sat   logreg      all        1  0.933928 0.933928 0.933928   0.881462 0.884058 100.00    False
+   drac   two    dinov3_l_sat   logreg shuffled       10  0.497564 0.397213 0.582849   0.499031 0.498221 100.00    False
+   drac   two    dinov3_l_sat      ncm       25      100  0.867516 0.834159 0.906251   0.781997 0.782228    NaN    False
+   drac   two    dinov3_l_sat     self       25      100  0.895386 0.859854 0.918785   0.819548 0.820135  10.00    False
+   drac   two      effb5_in1k   logreg       25      100  0.824392 0.776052 0.864545   0.745724 0.745615  10.00    False
+   drac   two      effb5_in1k   logreg      all        1  0.895187 0.895187 0.895187   0.806595 0.807732 100.00    False
+   drac   two      effb5_in1k   logreg shuffled       10  0.527617 0.452504 0.599522   0.525853 0.525441 100.00    False
+   drac   two      effb5_in1k      ncm       25      100  0.805388 0.753981 0.843072   0.728677 0.729707    NaN    False
+   drac   two      effb5_in1k     self       25      100  0.817943 0.768547 0.852353   0.740879 0.740933  10.00    False
+   drac   two    retfound_cfp   logreg       25      100  0.813937 0.763007 0.852944   0.745964 0.746161   1.00    False
+   drac   two    retfound_cfp   logreg      all        1  0.864765 0.864765 0.864765   0.809923 0.809100   1.00    False
+   drac   two    retfound_cfp   logreg shuffled       10  0.552002 0.414721 0.667406   0.535264 0.534905   1.00    False
+   drac   two    retfound_cfp      ncm       25      100  0.790602 0.738274 0.830401   0.722012 0.722869    NaN    False
+   drac   two retfound_dinov2   logreg       25      100  0.834698 0.777888 0.876482   0.755989 0.756195  10.00    False
+   drac   two retfound_dinov2   logreg      all        1  0.909685 0.909685 0.909685   0.836898 0.839427  10.00    False
+   drac   two retfound_dinov2   logreg shuffled       10  0.504373 0.405327 0.623108   0.498936 0.498320  10.00    False
+   drac   two retfound_dinov2      ncm       25      100  0.788063 0.736898 0.817715   0.714127 0.714143    NaN    False
+  mario three      biomedclip   logreg       25      100  0.773532 0.733373 0.802436   0.572184 0.480563   0.10    False
+  mario three      biomedclip   logreg      all        1  0.831656 0.831656 0.831656   0.650695 0.541140   0.10    False
+  mario three      biomedclip   logreg shuffled       10  0.494599 0.443003 0.563221   0.329600 0.260984   0.10    False
+  mario three      biomedclip      ncm       25      100  0.761701 0.719517 0.792746   0.563663 0.447967    NaN    False
+  mario three      biomedclip     self       25      100  0.773532 0.733373 0.802436   0.572184 0.480563   0.10    False
+  mario three        dinov2_l   logreg       25      100  0.684691 0.632325 0.728460   0.494632 0.403876 100.00    False
+  mario three        dinov2_l   logreg      all        1  0.879017 0.879017 0.879017   0.695597 0.629049  10.00    False
+  mario three        dinov2_l   logreg shuffled       10  0.496908 0.486446 0.518617   0.331769 0.296007  10.00    False
+  mario three        dinov2_l      ncm       25      100  0.638821 0.574657 0.711298   0.448550 0.353132    NaN    False
+  mario three    dinov3_l_lvd   logreg       25      100  0.688720 0.637589 0.729532   0.497741 0.411205 100.00    False
+  mario three    dinov3_l_lvd   logreg      all        1  0.872718 0.872718 0.872718   0.689229 0.640102  10.00    False
+  mario three    dinov3_l_lvd   logreg shuffled       10  0.495176 0.476887 0.517614   0.330875 0.291751  10.00    False
+  mario three    dinov3_l_lvd      ncm       25      100  0.638857 0.591891 0.682341   0.446430 0.349981    NaN    False
+  mario three    dinov3_l_lvd     self       25      100  0.672493 0.632628 0.720982   0.479218 0.396369 100.00    False
+  mario three dinov3_l_lvd+ld   logreg       25      100  0.684512 0.637717 0.728941   0.491627 0.408375 100.00    False
+  mario three dinov3_l_lvd+ld   logreg      all        1  0.879212 0.879212 0.879212   0.698044 0.660309  10.00    False
+  mario three dinov3_l_lvd+ld   logreg shuffled       10  0.492364 0.471809 0.519317   0.329052 0.294490  10.00    False
+  mario three dinov3_l_lvd+ld      ncm       25      100  0.614717 0.563310 0.665162   0.426686 0.348347    NaN    False
+  mario three    dinov3_l_sat   logreg       25      100  0.593621 0.545173 0.639646   0.410392 0.331531 100.00    False
+  mario three    dinov3_l_sat   logreg      all        1  0.816337 0.816337 0.816337   0.630203 0.565117  10.00    False
+  mario three    dinov3_l_sat   logreg shuffled       10  0.496165 0.474659 0.519340   0.329886 0.289017  10.00    False
+  mario three    dinov3_l_sat      ncm       25      100  0.538078 0.497095 0.593791   0.362585 0.287372    NaN    False
+  mario three      effb5_in1k   logreg       25      100  0.704692 0.668408 0.740551   0.517862 0.428589  10.00    False
+  mario three      effb5_in1k   logreg      all        1  0.837776 0.837776 0.837776   0.653659 0.577254   1.00    False
+  mario three      effb5_in1k   logreg shuffled       10  0.488690 0.447602 0.510946   0.327955 0.277994   1.00    False
+  mario three      effb5_in1k      ncm       25      100  0.665036 0.619219 0.722401   0.476075 0.386040    NaN    False
+  mario three        mirage_l   logreg       25      100  0.803444 0.753703 0.845630   0.616137 0.516422  10.00    False
+  mario three        mirage_l   logreg      all        1  0.918243 0.918243 0.918243   0.766677 0.684856   1.00    False
+  mario three        mirage_l   logreg shuffled       10  0.498553 0.468058 0.544727   0.327497 0.279550   1.00    False
+  mario three        mirage_l      ncm       25      100  0.775716 0.728557 0.813333   0.583535 0.471135    NaN    False
+  mario three        mirage_l     self       25      100  0.795281 0.757112 0.826683   0.611315 0.492388  10.00    False
+  mario three     mirage_l+ld   logreg       25      100  0.807081 0.760521 0.849907   0.614441 0.521698  10.00    False
+  mario three     mirage_l+ld   logreg      all        1  0.921722 0.921722 0.921722   0.769355 0.698519   1.00    False
+  mario three     mirage_l+ld   logreg shuffled       10  0.494931 0.459391 0.542323   0.328415 0.278458   1.00    False
+  mario three     mirage_l+ld      ncm       25      100  0.760957 0.723654 0.801073   0.564812 0.474662    NaN    False
+  mario three    retfound_oct   logreg       25      100  0.701363 0.656630 0.742162   0.502241 0.422732 100.00    False
+  mario three    retfound_oct   logreg      all        1  0.893131 0.893131 0.893131   0.715739 0.666735  10.00    False
+  mario three    retfound_oct   logreg shuffled       10  0.487146 0.461370 0.512854   0.321741 0.281579  10.00    False
+  mario three    retfound_oct      ncm       25      100  0.632864 0.576891 0.690087   0.431775 0.353054    NaN    False
+  mario   two      biomedclip   logreg       25      100  0.779312 0.713554 0.820576   0.702643 0.575453   0.01    False
+  mario   two      biomedclip   logreg      all        1  0.844273 0.844273 0.844273   0.756745 0.629508   0.10    False
+  mario   two      biomedclip   logreg shuffled       10  0.494790 0.408718 0.581040   0.498294 0.431909   0.10    False
+  mario   two      biomedclip      ncm       25      100  0.769153 0.686268 0.814007   0.685590 0.530803    NaN    False
+  mario   two      biomedclip     self       25      100  0.779312 0.713554 0.820576   0.702643 0.575453   0.01    False
+  mario   two        dinov2_l   logreg       25      100  0.692721 0.623331 0.751909   0.638785 0.528173 100.00    False
+  mario   two        dinov2_l   logreg      all        1  0.892319 0.892319 0.892319   0.804565 0.722393  10.00    False
+  mario   two        dinov2_l   logreg shuffled       10  0.491960 0.449188 0.530137   0.495433 0.464532  10.00    False
+  mario   two        dinov2_l      ncm       25      100  0.658001 0.584074 0.736872   0.611072 0.477130    NaN    False
+  mario   two    dinov3_l_lvd   logreg       25      100  0.698154 0.637732 0.767059   0.640131 0.529690 100.00    False
+  mario   two    dinov3_l_lvd   logreg      all        1  0.883154 0.883154 0.883154   0.792153 0.730789  10.00    False
+  mario   two    dinov3_l_lvd   logreg shuffled       10  0.485829 0.450289 0.519175   0.494287 0.458304  10.00    False
+  mario   two    dinov3_l_lvd      ncm       25      100  0.651704 0.585725 0.730763   0.604722 0.463348    NaN    False
+  mario   two    dinov3_l_lvd     self       25      100  0.675496 0.606980 0.745182   0.624955 0.511048 100.00    False
+  mario   two dinov3_l_lvd+ld   logreg       25      100  0.692554 0.639768 0.764170   0.635823 0.529129 100.00    False
+  mario   two dinov3_l_lvd+ld   logreg      all        1  0.885866 0.885866 0.885866   0.792406 0.733042  10.00    False
+  mario   two dinov3_l_lvd+ld   logreg shuffled       10  0.476716 0.433762 0.515119   0.488324 0.458785  10.00    False
+  mario   two dinov3_l_lvd+ld      ncm       25      100  0.626568 0.576399 0.704220   0.586451 0.469521    NaN    False
+  mario   two    dinov3_l_sat   logreg       25      100  0.612432 0.546758 0.672051   0.578820 0.479642 100.00    False
+  mario   two    dinov3_l_sat   logreg      all        1  0.835678 0.835678 0.835678   0.756686 0.673355  10.00    False
+  mario   two    dinov3_l_sat   logreg shuffled       10  0.484689 0.451931 0.521129   0.489659 0.454522  10.00    False
+  mario   two    dinov3_l_sat      ncm       25      100  0.568031 0.489469 0.632792   0.546535 0.446142    NaN    False
+  mario   two      effb5_in1k   logreg       25      100  0.711810 0.651326 0.767053   0.655192 0.538102  10.00    False
+  mario   two      effb5_in1k   logreg      all        1  0.852125 0.852125 0.852125   0.760972 0.683285  10.00    False
+  mario   two      effb5_in1k   logreg shuffled       10  0.482231 0.449127 0.504045   0.492367 0.462675  10.00    False
+  mario   two      effb5_in1k      ncm       25      100  0.675671 0.607555 0.739225   0.629542 0.495762    NaN    False
+  mario   two       lab_imnet finetune       25        5  0.742625 0.688677 0.792070   0.677448 0.564571    NaN    False
+  mario   two       lab_imnet finetune      all        1  0.936035 0.936035 0.936035   0.857508 0.838263    NaN    False
+  mario   two     lab_scratch finetune       25        5  0.541759 0.504784 0.581559   0.531563 0.443507    NaN    False
+  mario   two     lab_scratch finetune      all        1  0.936324 0.936324 0.936324   0.854891 0.819611    NaN    False
+  mario   two     lora_mirage finetune       25        5  0.862614 0.846340 0.882243   0.769583 0.654986    NaN    False
+  mario   two     lora_mirage finetune      all        1  0.961256 0.961256 0.961256   0.876966 0.873943    NaN    False
+  mario   two        mirage_l   logreg       25      100  0.821565 0.769086 0.861760   0.737019 0.609978  10.00    False
+  mario   two        mirage_l   logreg      all        1  0.935667 0.935667 0.935667   0.855994 0.776252   1.00    False
+  mario   two        mirage_l   logreg shuffled       10  0.507506 0.449760 0.564486   0.509087 0.458793   1.00    False
+  mario   two        mirage_l      ncm       25      100  0.782269 0.726965 0.835160   0.697761 0.528885    NaN    False
+  mario   two        mirage_l     self       25      100  0.793442 0.743902 0.829251   0.716065 0.559669  10.00    False
+  mario   two     mirage_l+ld   logreg       25      100  0.823133 0.762185 0.865302   0.737761 0.618394  10.00    False
+  mario   two     mirage_l+ld   logreg      all        1  0.937163 0.937163 0.937163   0.860785 0.791157   1.00    False
+  mario   two     mirage_l+ld   logreg shuffled       10  0.500611 0.456589 0.559628   0.504421 0.454736   1.00    False
+  mario   two     mirage_l+ld      ncm       25      100  0.771159 0.719757 0.835423   0.687624 0.545111    NaN    False
+  mario   two    retfound_oct   logreg       25      100  0.710669 0.655054 0.761236   0.651475 0.535163 100.00    False
+  mario   two    retfound_oct   logreg      all        1  0.907653 0.907653 0.907653   0.825422 0.741350  10.00    False
+  mario   two    retfound_oct   logreg shuffled       10  0.484312 0.424424 0.522556   0.492430 0.455089  10.00    False
+  mario   two    retfound_oct      ncm       25      100  0.650536 0.588758 0.721680   0.608062 0.474617    NaN    False
+octa500   two      biomedclip   logreg      all        1  0.911458 0.911458 0.911458   0.791667 0.791667   0.01    False
+octa500   two      biomedclip   logreg shuffled      300  0.497656 0.151693 0.867231   0.510660 0.492485   0.01    False
+octa500   two        dinov2_l   logreg      all        1  0.899306 0.899306 0.899306   0.812500 0.784946   1.00    False
+octa500   two        dinov2_l   logreg shuffled      300  0.501655 0.176997 0.822700   0.503021 0.492857   1.00    False
+octa500   two    dinov3_l_lvd   logreg      all        1  0.944444 0.944444 0.944444   0.822917 0.855700 100.00    False
+octa500   two    dinov3_l_lvd   logreg shuffled      300  0.496285 0.237760 0.734375   0.502153 0.499410 100.00    False
+octa500   two    dinov3_l_sat   logreg      all        1  0.921875 0.921875 0.921875   0.864583 0.888683  10.00    False
+octa500   two    dinov3_l_sat   logreg shuffled      300  0.504647 0.230556 0.744792   0.505382 0.503266  10.00    False
+octa500   two      effb5_in1k   logreg      all        1  0.826389 0.826389 0.826389   0.687500 0.718603  10.00    False
+octa500   two      effb5_in1k   logreg shuffled      300  0.504277 0.243793 0.717925   0.509306 0.506968  10.00    False
+octa500   two retfound_dinov2   logreg      all        1  0.859375 0.859375 0.859375   0.729167 0.722105   0.10    False
+octa500   two retfound_dinov2   logreg shuffled      300  0.506620 0.162109 0.839453   0.514653 0.487957   0.10    False
+octa500   two          vessel   logreg      all        1  0.670139 0.670139 0.670139   0.697917 0.614891 100.00    False
+octa500   two          vessel   logreg shuffled      300  0.489219 0.287196 0.710069   0.485174 0.441829 100.00    False
+OCTA500 DONE
